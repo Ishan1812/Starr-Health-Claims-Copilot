@@ -17,6 +17,7 @@ Gold set: 20/20 before and after. The stress set grew from 412 to 574 cases. On 
 - Dates labelled D.O.A. and D.O.D., two-digit years, and both dates on one row are now read.
 - A date that does not exist, such as 31 November, is now flagged as `impossible_dates`.
 - A changed date of birth on the ID card is now flagged as `name_age_mismatch`.
+- The Vercel deployment built but could not start, because Vercel read `pyproject.toml` and skipped `requirements.txt`. Lint settings now live in `ruff.toml`, and `.python-version` pins 3.12.
 
 ### Added
 - `scripts/reset_claims.py` empties the database after testing. The same bill under a new claim ID is still reported as a duplicate, because that is what a planted duplicate looks like. Demo claims no longer count as earlier copies.

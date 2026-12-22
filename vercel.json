@@ -5,7 +5,7 @@
   "outputDirectory": "dist/public",
   "regions": ["bom1"],
   "functions": {
-    "api/index.py": { "maxDuration": 300, "excludeFiles": "{node_modules/**,dist/**,samples/**,src/**,evals/**,backend/tests/**}" }
+    "api/index.py": { "maxDuration": 300, "excludeFiles": "{node_modules/**,dist/**,samples/**,src/**,evals/**,backend/tests/**,docs/**,.github/**,.vercel_python_packages/**}" }
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index" },
