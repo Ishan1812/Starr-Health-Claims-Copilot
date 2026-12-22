@@ -8,7 +8,7 @@
 | **Language model** | Explaining how a clause applies, noting ambiguity, locating a field the parser missed, answering questions about one claim | These need reading, not arithmetic, and an officer can check them |
 | **Officer** | Confirming, overriding with a reason, sending to the core | Accountability stays with a person |
 
-The model is boxed in. Quotes that are not in the policy text are removed. A located field is used only if its quote is on the cited page, and dates are parsed again from that quote. Document text is passed as data. With no model configured, every amount and decision is identical.
+The model is boxed in. Quotes that are not in the policy text are removed. A located field is used only if its quote is on the cited page, and dates are parsed again from that quote. Document text is passed as data. It never outputs an amount or a decision. The one way it can influence a result is a field it located, which the rules then use; that claim is marked as assisted. Without a model, that field stays missing and the claim becomes a query.
 
 ## How an officer can trust a number
 
@@ -17,6 +17,31 @@ The model is boxed in. Quotes that are not in the policy text are removed. A loc
 3. An OCR misreading is repaired only when one reading alone matches the printed total. The repair is shown.
 4. Missing or conflicting evidence goes to a person as a query. It is not guessed, and not called fraud.
 5. Each audit event includes a hash of the one before it, so a changed event is visible.
+
+## A claim from start to finish
+
+```mermaid
+sequenceDiagram
+    participant S as Sender
+    participant A as API and queue
+    participant W as Worker
+    participant C as SOAP core
+    participant O as Officer
+    S->>A: Files and policy number
+    A-->>S: status_url, straight away
+    W->>A: Take the claim (45-second lease)
+    W->>W: OCR, page types, fields and lines
+    W->>C: GetPolicy
+    C-->>W: Plan, date of birth, sum insured, start date
+    W->>W: Rules, fraud checks, clause explanation
+    W->>A: Recommendation, sources, audit event
+    O->>A: Confirm, or override with a reason
+    A->>C: SubmitClaimDecision with RequestId
+    C-->>A: Reference number
+    O->>A: Check against core
+    A->>C: GetClaimStatus
+    C-->>A: Status, amount, decision
+```
 
 ## Pipeline
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22, documentation
+
+### Changed
+- README rewritten with screenshots, an architecture diagram and a table of requirements.
+- Design decisions, evaluation method, contributing guide and MIT licence added.
+- Corrected the architecture page: a field located by the language model can influence a result, although the model never sets an amount or decision.
+
 ## 2026-12-22, audit fixes
 
 Gold set: 20/20 before and after. The stress set grew from 412 to 574 cases. On the larger set, the previous version got 482 fully correct and this one 574. The new cases were written with the fixes, so they show the faults are closed, not how unseen claims will score.
