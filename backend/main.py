@@ -17,7 +17,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .config import get_settings
-from .db import ensure_schema, get_session
+from .db import SessionLocal, ensure_schema, get_session
 from .models import AuditEvent, Claim, CoreSubmission, Document
 from .repository import (
     find_claim_by_claim_id,
@@ -184,9 +184,34 @@ def ready_claim(session: Session, claim_id: int) -> Claim:
 
 
 @app.get("/api/health")
-def health(session: Session = Depends(get_session)) -> dict[str, Any]:
-    session.execute(select(func.count(Claim.id)))
-    return {"ok": True, "service": "starr-claims-copilot", "rulesVersion": RULES_VERSION, "database": "ok"}
+def health() -> Any:
+    """Says what is connected, so a missing or mistyped setting shows up right after a deployment."""
+    database = "ok"
+    try:
+        ensure_schema()
+        with SessionLocal() as session:
+            session.execute(select(func.count(Claim.id)))
+    except Exception as error:
+        text = str(error).lower()
+        database = (
+            "wrong password or user name"
+            if "password" in text or "tenant or user" in text or "access denied" in text
+            else "address not reachable"
+            if "resolve" in text or "connection" in text or "timeout" in text
+            else "error"
+        )
+        print(json.dumps({"ts": time.time(), "event": "database_unavailable", "error": type(error).__name__}), flush=True)
+    body = {
+        "ok": database == "ok",
+        "service": "starr-claims-copilot",
+        "rulesVersion": RULES_VERSION,
+        "database": database,
+        "ocr": "azure" if settings.azure_ocr_configured else "missing" if settings.vercel else "local",
+        "languageModel": "set" if settings.foundry_configured else "missing",
+        "core": "set" if settings.core_configured else "missing",
+        "testHook": "on" if settings.eval_enabled else "off",
+    }
+    return JSONResponse(body, status_code=200 if body["ok"] else 503)
 
 
 # --------------------------------------------------------------------------- automated test hook

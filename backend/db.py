@@ -1,6 +1,9 @@
 import threading
+import time
+from urllib.parse import quote, unquote
 
 from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from .config import get_settings
@@ -23,6 +26,11 @@ def normalized_database_url(url: str) -> str:
         base, query = url.split("?", 1)
         kept = [item for item in query.split("&") if item.split("=")[0] in {"sslmode", "channel_binding", "options", "application_name"}]
         url = base + ("?" + "&".join(kept) if kept else "")
+    scheme, separator, rest = url.partition("://")
+    credentials, at, host = rest.rpartition("@")
+    user, colon, password = credentials.partition(":")
+    if separator and at and colon:  # a password pasted with @ or / in it, encoded or not
+        url = f"{scheme}://{user}:{quote(unquote(password), safe='')}@{host}"
     return url
 
 
@@ -54,6 +62,12 @@ def create_schema() -> None:
                 default = " DEFAULT 0" if column.server_default is not None and column.name == "attempts" else ""
                 kind = column.type.compile(dialect=engine.dialect)
                 connection.execute(text(f"ALTER TABLE {table.name} ADD COLUMN {column.name} {kind}{default}"))
+        if engine.dialect.name == "postgresql":
+            # Supabase publishes tables over a web API. With row security on and no policy, only this app can read them.
+            secured = set(connection.scalars(text("SELECT relname FROM pg_class WHERE relrowsecurity")))
+            for table in Base.metadata.sorted_tables:
+                if table.name not in secured:
+                    connection.execute(text(f"ALTER TABLE {table.name} ENABLE ROW LEVEL SECURITY"))
 
 
 def ensure_schema() -> None:
@@ -62,7 +76,14 @@ def ensure_schema() -> None:
         return
     with _schema_lock:
         if not _schema_ready:
-            create_schema()
+            for attempt in range(4):
+                try:
+                    create_schema()
+                    break
+                except DBAPIError:  # two instances starting together can both try to create a table
+                    if attempt == 3:
+                        raise
+                    time.sleep(0.5 * 2**attempt)
             _schema_ready = True
 
 

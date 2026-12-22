@@ -22,7 +22,9 @@ Gold set: 20/20 before and after. On the 412 stress cases, fully correct results
 
 ### Changed
 - Job leases last 45 seconds and are renewed while the worker is alive, so an interrupted claim recovers sooner. On Vercel the next poll finishes it.
-- `POSTGRES_URL` works as the database address.
+- `POSTGRES_URL` works as the database address, and passwords may contain `@` or `/`.
+- `/api/health` names any connection that is missing or mistyped.
+- Row security is on for every PostgreSQL table, so Supabase's public web API cannot read claims.
 
 ### Added
 - Highlights on the original page image for every field and charge.

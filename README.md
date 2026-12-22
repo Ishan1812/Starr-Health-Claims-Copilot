@@ -90,7 +90,7 @@ curl -X POST https://HOST/api/eval/claims -H 'Content-Type: application/json' \
    | `CORE_URL`, `CORE_USERNAME`, `CORE_PASSWORD` | The SOAP core |
    | `LLM_INPUT_COST_PER_1K_INR`, `LLM_OUTPUT_COST_PER_1K_INR` | See `.env.example` |
 
-4. Deploy, then open `/api/health`. `"database": "ok"` means the tables are ready; they are created on first use.
+4. Deploy, then open `/api/health`. It names anything missing or mistyped. `"database": "ok"` means the tables are ready; they are created on first use.
 5. Send one claim through the hook, using the production address.
 
 A variable changed later takes effect after a redeploy. On Azure's free tier only the first two pages of a request are read, so longer PDFs are sent in parts automatically; the standard tier is faster.

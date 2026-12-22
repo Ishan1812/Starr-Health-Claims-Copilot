@@ -180,6 +180,8 @@ def test_hosted_database_addresses():
         normalized_database_url("postgres://u:p@host:6543/postgres?sslmode=require&supa=base-pooler.x")
         == "postgresql+psycopg://u:p@host:6543/postgres?sslmode=require"
     )
+    for password in ("p@ss/1", "p%40ss%2F1"):
+        assert normalized_database_url(f"postgresql://u.x:{password}@host:6543/db") == "postgresql+psycopg://u.x:p%40ss%2F1@host:6543/db"
 
 
 def test_transient_failure_retries_then_reports(monkeypatch):
@@ -217,3 +219,8 @@ def test_unknown_policy_goes_to_an_officer(files):
         pytest.skip("Tesseract is not installed")
     body = submit(files, {**SAMPLES[3], "policy_number": "UNKNOWN-9"}, "NOPOLICY-1")
     assert body["result"]["decision"] == "query"
+
+
+def test_health_names_what_is_connected_without_showing_values():
+    body = api.get("/api/health").json()
+    assert (body["ok"], body["database"], body["languageModel"], body["core"], body["testHook"]) == (True, "ok", "missing", "set", "on")
