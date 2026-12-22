@@ -98,6 +98,11 @@ PHRASES = {
     "घुटना प्रत्यारोपण": "Knee replacement",
     "गुर्दे की पथरी": "Kidney stones",
     "किडनी की पथरी": "Kidney stones",
+    "गुर्दे में पथरी": "Kidney stones",
+    "किडनी में पथरी": "Kidney stones",
+    "घुटने का प्रत्यारोपण": "Knee replacement",
+    "इनगुइनल हर्निया": "Inguinal hernia",
+    "हिस्टेरेक्टॉमी": "Hysterectomy",
 }
 # Only complete words are translated, so a label can never be cut out of the middle of a name.
 _EDGE = r"[\u0900-\u0963\u0970-\u097F]"

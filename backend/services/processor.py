@@ -209,7 +209,9 @@ def bill_fingerprints(extraction: ExtractionOutput, documents: list[OcrDocument]
     prints = [("file", document.sha256) for document in documents if any(page.document_type == "bill" for page in document.pages)]
     number = normalize_bill_number(extraction.bill_number)
     if len(number) >= 6:
-        prints.append(("number", number[:80]))
+        # A short number such as INV00123 can belong to two hospitals, so it counts only together with the hospital's name.
+        hospital = "" if len(number) >= 10 else re.sub(r"[^a-z]", "", extraction.hospital.lower())[:20]
+        prints.append(("number", f"{hospital}|{number}"[:80] if hospital else number[:80]))
     fields = extraction.fields
     if all(fields.get(key) for key in ("patient_name", "admission_date", "discharge_date", "total_billed")) and extraction.lines:
         lines = ",".join(str(amount) for amount in sorted(line.amount for line in extraction.lines))

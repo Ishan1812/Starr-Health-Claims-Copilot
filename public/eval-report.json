@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T12:45:52Z",
+  "generatedAt": "2026-12-22T13:47:30Z",
   "rulesVersion": "2026-12-22.v3",
   "source": "stored OCR text (Tesseract)",
   "originalFilesRead": false,
@@ -354,13 +354,13 @@
   "pagesPerClaim": 4.6,
   "ocrCostPerPageInr": 0.15,
   "stepLatencyMs": {
-    "extraction": 1.5,
+    "extraction": 1.2,
     "policy_lookup": 0.0,
-    "rules_and_fraud": 0.3
+    "rules_and_fraud": 0.2
   },
   "stress": {
-    "claims": 412,
-    "passed": 412,
+    "claims": 574,
+    "passed": 574,
     "decisionAccuracy": 1.0,
     "exactAmountRate": 1.0,
     "meanAbsoluteAmountError": 0.0,
@@ -376,12 +376,12 @@
     "fraudRecall": 1.0,
     "fraudByFlag": {
       "duplicate_bill": {
-        "caught": 54,
+        "caught": 72,
         "falseAlarms": 0,
         "missed": 0
       },
       "impossible_dates": {
-        "caught": 26,
+        "caught": 44,
         "falseAlarms": 0,
         "missed": 0
       },
@@ -398,24 +398,28 @@
     },
     "groups": {
       "layout": [
-        160,
-        160
+        178,
+        178
       ],
       "ocr damage": [
         54,
         54
       ],
       "fraud": [
-        144,
-        144
+        180,
+        180
       ],
       "false alarm": [
-        18,
-        18
+        54,
+        54
       ],
       "waiting period": [
         36,
         36
+      ],
+      "waiting wording": [
+        72,
+        72
       ]
     },
     "failures": []

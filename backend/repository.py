@@ -135,12 +135,13 @@ def find_duplicate(session: Session, claim_pk: int, fingerprints: list[tuple[str
     """Claim ID of the earliest claim that already used this bill. Only earlier claims count: the first is the original."""
     if not fingerprints:
         return ""
+    own_demo = select(Claim.is_demo).where(Claim.id == claim_pk).scalar_subquery()  # demo claims never count against real ones
     matches = or_(*(and_(BillFingerprint.kind == kind, BillFingerprint.value == value) for kind, value in fingerprints))
     return (
         session.scalar(
             select(Claim.claim_id)
             .join(BillFingerprint, BillFingerprint.claim_pk == Claim.id)
-            .where(and_(BillFingerprint.claim_pk < claim_pk, matches))
+            .where(BillFingerprint.claim_pk < claim_pk, matches, or_(Claim.is_demo == 0, own_demo == 1))
             .order_by(Claim.id)
             .limit(1)
         )

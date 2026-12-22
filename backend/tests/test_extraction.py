@@ -140,3 +140,23 @@ def test_pages_beyond_the_azure_free_tier_limit_are_still_read(monkeypatch):
     monkeypatch.setattr(ocr.get_settings(), "azure_di_key", "key")
     pages, _ = ocr.azure_analyze(ClaimFile("pack.pdf", "application/pdf", data=data))
     assert [(page.page_number, page.text) for page in pages] == [(1, "read from a 2-page file"), (2, "read from a 1-page file")]
+
+
+@pytest.mark.parametrize(
+    ("written", "expected"),
+    [("21/11/26", "2026-11-21"), ("21-11-26 10:30 AM", "2026-11-21"), ("20 26-11-21", ""), ("2026-11-31", ""), ("26-11-2", "")],
+)
+def test_short_years(written, expected):
+    assert normalize_date(written) == expected
+
+
+def test_both_dates_on_one_row():
+    text = BILL.replace("Admitted: 2026-11-21\nDischarged: 2026-11-24", "D.O.A: 21/11/26   D.O.D: 24/11/26")
+    fields = extract_claim([document(text)]).fields
+    assert (fields["admission_date"], fields["discharge_date"]) == ("2026-11-21", "2026-11-24")
+
+
+@pytest.mark.parametrize(("written", "flagged"), [("2026-02-30", True), ("2026-11-38", False), ("2026-17-04", False)])
+def test_only_a_day_that_cannot_exist_is_called_impossible(written, flagged):
+    result = extract_claim([document(BILL), document(DISCHARGE.replace("2026-11-24", written), name="d.pdf")])
+    assert ("impossible_dates" in result.quality_flags) == flagged

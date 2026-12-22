@@ -32,6 +32,11 @@ class Case:
     earlier: list[list[dict[str, Any]]] = field(default_factory=list)  # claims processed before this one
     network: bool = True
 
+    @property
+    def hospital(self) -> str:
+        texts = (page["text"] for document in self.documents for page in document["pages"])
+        return next((text.strip().split("\n")[0] for text in texts if is_bill(text)), "")
+
 
 def load_gold() -> list[Case]:
     rows = json.loads(FIXTURES.read_text(encoding="utf-8"))
@@ -107,6 +112,12 @@ def day_first(text: str) -> str:
     return re.sub(r"\b(20\d\d)-(\d\d)-(\d\d)\b", r"\3/\2/\1", text)
 
 
+def short_dates(text: str) -> str:
+    text = re.sub(r"^(\W*)(?:Date of admission|Admitted)\b", r"\1D.O.A.", text, flags=re.MULTILINE)
+    text = re.sub(r"^(\W*)(?:Date of discharge|Discharged)(?=\W+\d)", r"\1D.O.D.", text, flags=re.MULTILINE)
+    return re.sub(r"\b20(\d\d)-(\d\d)-(\d\d)\b", r"\3/\2/\1", text) if "DOB" not in text else text
+
+
 def month_name(text: str) -> str:
     return re.sub(r"\b(20\d\d-\d\d-\d\d)\b", lambda match: _iso(match.group(1)), text)
 
@@ -168,7 +179,9 @@ def stress_cases(gold: list[Case]) -> list[Case]:
         )
         add(case, "one amount unreadable", "ocr damage", edit(docs, sub(r"^(Diagnostics)\W+[\d,.]+$", r"\1"), is_bill))
         add(case, "one letter wrong in the bill name", "ocr damage", rename(docs, is_bill, fields["patient_name"].replace("a", "o", 1)))
+        add(case, "two-digit years and D.O.A. labels", "layout", edit(docs, short_dates))
         # ---- planted faults
+        add(case, "discharged on 31 November", "fraud", edit(docs, lambda text, was=fields["discharge_date"]: re.sub(rf"^(\W*(?:Date of discharge|Discharged)\W+){was}", r"\g<1>2026-11-31", text, flags=re.MULTILINE), is_discharge), ["impossible_dates"])  # fmt: skip
         add(case, "printed total raised", "fraud", edit(docs, sub(r"^TOTAL [\d,.]+$", f"TOTAL {fields['total_billed'] + 20_000:,}.00"), is_bill), ["total_mismatch"])  # fmt: skip
         add(case, "printed total raised slightly", "fraud", edit(docs, sub(r"^TOTAL [\d,.]+$", f"TOTAL {fields['total_billed'] + 900:,}.00"), is_bill), ["total_mismatch"])  # fmt: skip
         other = (
@@ -215,4 +228,45 @@ def stress_cases(gold: list[Case]) -> list[Case]:
             policy={"firstPolicyStartDate": a_year},
             expected=nothing if fields["diagnosis"] == "Cataract" else {},
         )
+        # ---- the same treatments in other words, and near misses that the clause does not name
+        if fields["diagnosis"] in {"Cataract", "Fracture of radius"}:
+            continue
+        for wording in WAITING[index % 3 :: 3]:
+            add(case, f"waiting treatment written as '{wording}'", "waiting wording", diagnose(docs, wording), policy={"firstPolicyStartDate": a_year}, expected={**nothing, "fields": {**fields, "diagnosis": wording}})  # fmt: skip
+        for wording in NOT_WAITING[index % 3 :: 3]:
+            add(case, f"not a waiting treatment: '{wording}'", "waiting wording", diagnose(docs, wording), policy={"firstPolicyStartDate": a_year}, expected={"fields": {**fields, "diagnosis": wording}})  # fmt: skip
+    add_history_cases(clean, add)
     return cases
+
+
+WAITING = (
+    "Renal stone", "Ureteric stone", "Urolithiasis", "TKR", "Hernia - inguinal", "Left renal calculus", "Calculus of kidney",
+    "Total knee arthroplasty", "Right inguinal hernia", "Bilateral TKR", "Total abdominal hysterectomy", "VUJ calculus",
+)  # fmt: skip
+NOT_WAITING = (
+    "Gall stone disease",
+    "Umbilical hernia",
+    "Knee ligament injury",
+    "Renal failure",
+    "Urinary tract infection",
+    "Hiatus hernia",
+)
+
+
+def diagnose(documents: list[dict], wording: str) -> list[dict]:
+    """Change the diagnosis and leave a neutral procedure, so only the wording can trigger the rule."""
+    changed = edit(documents, sub(r"^(\W*Diagnosis\W+).*$", rf"\g<1>{wording}"), is_discharge)
+    return edit(changed, sub(r"^(\W*Procedure\W+).*$", r"\g<1>As advised"), is_discharge)
+
+
+def add_history_cases(clean: list[Case], add: Callable) -> None:
+    """Distinct claims must stay quiet however many came before, and however alike two hospitals' bill numbers are."""
+    number = sub(r"^(Bill No\W+)\S+$", r"\g<1>INV-00123")
+    for index, case in enumerate(clean):
+        others = [other.documents for other in clean if other is not case]
+        add(case, "every other gold claim came first", "false alarm", None, earlier=others)
+        hospital = case.documents and case.hospital
+        neighbour = next((other for other in clean[index + 1 :] + clean[:index] if other.hospital != hospital), None)
+        if neighbour:
+            add(case, "same short bill number at another hospital", "false alarm", edit(case.documents, number, is_bill), earlier=[edit(neighbour.documents, number, is_bill)])  # fmt: skip
+        add(case, "same short bill number and hospital", "fraud", edit(case.documents, number, is_bill), ["duplicate_bill"], earlier=[edit(case.documents, number, is_bill)])  # fmt: skip

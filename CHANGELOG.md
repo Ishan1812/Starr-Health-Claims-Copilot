@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-22, audit fixes
+
+Gold set: 20/20 before and after. The stress set grew from 412 to 574 cases. On the larger set, the previous version got 482 fully correct and this one 574. The new cases were written with the fixes, so they show the faults are closed, not how unseen claims will score.
+
+### Fixed
+- Waiting-period treatments written another way were approved: renal or ureteric stone, urolithiasis, TKR, "hernia - inguinal" and others. The ICD code on the diagnosis row now counts too.
+- Two hospitals using the same short bill number, such as INV-00123, were treated as one bill.
+- Dates labelled D.O.A. and D.O.D., two-digit years, and both dates on one row are now read.
+- A date that does not exist, such as 31 November, is now flagged as `impossible_dates`.
+- A changed date of birth on the ID card is now flagged as `name_age_mismatch`.
+
+### Added
+- `scripts/reset_claims.py` empties the database after testing. The same bill under a new claim ID is still reported as a duplicate, because that is what a planted duplicate looks like. Demo claims no longer count as earlier copies.
+
 ## 2026-12-22.v3 — 22 December 2026
 
 Gold set: 20/20 before and after. On the 412 stress cases, fully correct results went from 272 to 412.

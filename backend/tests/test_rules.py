@@ -167,3 +167,13 @@ def test_a_change_request_is_one_new_rules_file(monkeypatch):
     assert (changed["claim_type"], changed["payable_amount"], changed["applied_rules"]) == ("Day care", 8_500, ["6.2"])
     assert pay(network=True)["payable_amount"] == 10_000
     assert pay(network=False, fields={"admission_date": "2026-10-31"})["payable_amount"] == 10_000
+
+
+def test_a_changed_birth_date_on_the_id_card_is_reported():
+    def flags(born):
+        result = claim([("Pharmacy", "pharmacy", 10_000)])
+        result.date_of_birth = born
+        return adjudicate(result, {**POLICY, "dateOfBirth": "1974-03-09", "age": 52}, now="2026-12-22")["fraud_flags"]
+
+    assert flags("1991-03-09") == ["name_age_mismatch"]
+    assert flags("1974-03-09") == flags("1914-03-09") == []  # one different digit is a misreading

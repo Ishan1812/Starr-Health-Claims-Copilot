@@ -56,7 +56,8 @@ def parse_amount(value: str) -> int:
 MONTHS = {name: index for index, name in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), start=1)}
 
 
-def normalize_date(value: str) -> str:
+def date_parts(value: str) -> tuple[int, int, int] | None:
+    """Year, month and day as written, without checking that the date exists."""
     value = value.strip()
     match = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)?[\s\-/.,]*([A-Za-z]{3})[a-z]*[\s\-/.,]*((?:20|19)\d{2})\b", value)
     if match and match.group(2).lower() in MONTHS:
@@ -71,12 +72,27 @@ def normalize_date(value: str) -> str:
         else:
             match = re.search(r"(?<!\d)(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*((?:19|20)\d{2})(?!\d)", numeric)
             if not match:
-                return ""
+                # 21/11/26: day first, as Indian hospitals write it. "20 26-11-21" is a broken four-digit year, not this.
+                match = re.search(r"(?<![\d\-/.])(?<!\d\s)(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{2})(?![\d\-/.])", numeric)
+            if not match:
+                return None
             day, month, year = map(int, match.groups())
+            if year < 100:
+                year += 2000 if year <= 40 else 1900
+    return year, month, day
+
+
+def normalize_date(value: str) -> str:
     try:
-        return date(year, month, day).isoformat()
+        return date(*parts).isoformat() if (parts := date_parts(value)) else ""
     except ValueError:
         return ""
+
+
+def impossible_calendar_date(value: str) -> bool:
+    """30 February or 31 April. Day 38 or month 17 is a misread digit, not a claim someone wrote."""
+    parts = date_parts(value)
+    return bool(parts and 1 <= parts[1] <= 12 and 29 <= parts[2] <= 31 and not normalize_date(value))
 
 
 def clean_name(value: str) -> str:
@@ -519,17 +535,26 @@ def choose_patient(names: list[dict[str, Any]]) -> dict[str, Any] | None:
     return ordered[support.index(max(support))]
 
 
-ADMISSION = r"^\W*(?:Date of admission|Admission date|Admitted(?: on)?|DOA)\b"
-DISCHARGE = r"^\W*(?:Date of discharge|Discharge date|Discharged(?: on)?|DOD)\b"
+ADMISSION = r"(?:Date (?:& time )?of (?:admission|adm\b)|Admission date|Adm\.? date|Admitted(?: on)?|D\.?\s?O\.?\s?A\b)"
+DISCHARGE = r"(?:Date (?:& time )?of (?:discharge|disch\b)|Discharge date|Disch\.? date|Discharged(?: on)?|D\.?\s?O\.?\s?D\b)"
 
 
 def dated(pages: list[PageText], pattern: str) -> list[dict[str, Any]]:
     found = []
     for page in pages:
-        match = label_match(page, pattern)
-        value = normalize_date(match["value"]) if match else ""
-        if match and value:
-            found.append({**match, "value": value, "documentType": page.document_type})
+        match = label_match(page, rf"^\W*{pattern}")
+        if not (match and date_parts(match["value"])):
+            # Both dates on one row, "DOA: 21/11/26  DOD: 24/11/26", or a sentence above that starts with the label.
+            later = (
+                {"value": hit.group(1), "source": source_for(page, row)}
+                for row in page.rows
+                if (hit := re.search(rf"\b{pattern}[\s:;.\-]*(\d.*)$", row.text, re.IGNORECASE)) and date_parts(hit.group(1))
+            )
+            match = next(later, None)
+        if match:
+            value = normalize_date(match["value"])
+            if value or impossible_calendar_date(match["value"]):
+                found.append({**match, "value": value, "written": match["value"], "documentType": page.document_type})
     return found
 
 
@@ -573,6 +598,11 @@ def extract_claim(documents: list[OcrDocument]) -> ExtractionOutput:
         field_sources["patient_name"] = patient["source"]
 
     admissions, discharged = dated(dated_pages, ADMISSION), dated(dated_pages, DISCHARGE)
+    unreal = [item for item in admissions + discharged if not item["value"]]
+    admissions, discharged = ([item for item in items if item["value"]] for items in (admissions, discharged))
+    if unreal:
+        quality_flags.append("impossible_dates")
+        warnings.append(f"Impossible date '{unreal[0]['written'][:20]}' in {unreal[0]['source']['fileName']}: that day does not exist.")
     admission, discharge = next(iter(admissions), None), next(iter(discharged), None)
     billed_days = bill.room["days"] if bill else 0
     if len({item["value"] for item in admissions}) > 1 or len({item["value"] for item in discharged}) > 1:

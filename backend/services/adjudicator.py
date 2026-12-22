@@ -64,6 +64,10 @@ def identity_signals(extraction: ExtractionOutput, policy: dict[str, Any], expec
         ]
     elif stated and max(stated)[0] - min(stated)[0] > 1:
         findings.append(f"documents state different ages ({min(stated)[0]} and {max(stated)[0]})")
+    born, recorded = extraction.date_of_birth, str(policy.get("dateOfBirth") or "")
+    if born and recorded and abs(int(born[:4]) - int(recorded[:4])) > 1 and sum(a != b for a, b in zip(born, recorded, strict=False)) > 1:
+        # A single different digit on a phone photo is more likely a misreading than another person.
+        findings.append(f"ID card gives date of birth {born}, the core record has {recorded}")
     return findings
 
 
@@ -136,6 +140,8 @@ def adjudicate(
         }
 
     sum_insured = int(policy.get("sumInsured", 0) or 0)
+    # The diagnosis row as printed keeps its ICD code, which names the condition whatever the wording.
+    condition = f"{diagnosis} {extraction.procedure} {extraction.field_sources.get('diagnosis', {}).get('excerpt', '')}"
     claim_type = detect_claim_type(book, f"{diagnosis} {extraction.procedure}")
     facts = {
         "age": expected_age,
@@ -183,7 +189,7 @@ def adjudicate(
     # ---- 2. sub-limits
     current, sub_limit, capped = after_room, None, False
     for rule in plan["sub_limits"]:
-        if not re.search(rule["match"], diagnosis, re.IGNORECASE):
+        if not re.search(rule["match"], f"{diagnosis} {extraction.procedure}", re.IGNORECASE):
             continue
         multiplier = rule.get("multiplier")
         cap = rule["amount"] * (
@@ -226,7 +232,6 @@ def adjudicate(
     rejection, rejection_clause = "", ""
     start = str(policy.get("firstPolicyStartDate") or "")
     initial, specific = book["waiting_periods"]["initial"], book["waiting_periods"]["specific"]
-    condition = f"{diagnosis} {extraction.procedure}"
     if start and admission:
         if admission < start:
             rejection, rejection_clause = (

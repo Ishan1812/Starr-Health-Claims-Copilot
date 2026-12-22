@@ -35,7 +35,7 @@
     "specific": {
       "months": 24,
       "clause": "3.2",
-      "match": "cataract|inguinal hernia|knee replacement|hysterectomy|kidney stone|renal calcul|nephrolithiasis|ureteric calcul"
+      "match": "cataract|phaco|inguinal.{0,20}hernia|hernia.{0,15}inguinal|inguinal hernio|knee.{0,20}(?:replacement|arthroplasty)|(?:replacement|arthroplasty).{0,12}knee|\\b(?:TKR|TKA)\\b|hysterectomy|\\b(?:TAH|TLH|LAVH)\\b|\\b(?:kidney|renal|ureter\\w*|nephric|staghorn|PUJ|VUJ)\\W+(?:\\w+\\W+){0,2}?(?:stone|calcul)|(?:stone|calcul)\\w*\\W+(?:in|of)\\W+(?:\\w+\\W+){0,2}?(?:kidney|ureter)|(?:nephro|uro|uretero)lithiasis|\\b(?:PCNL|RIRS|URSL|ESWL)\\b|[(\\[]\\s*(?:H2[56]|K40|N2[0O])\\b"
     }
   },
   "exclusions": [
@@ -109,7 +109,7 @@
           "id": "cataract",
           "label": "Cataract",
           "clause": "4.3",
-          "match": "cataract",
+          "match": "cataract|phaco",
           "amount": 40000,
           "multiplier": {
             "match": "bilateral|both eyes",
@@ -154,7 +154,7 @@
           "id": "cataract",
           "label": "Cataract",
           "clause": "4.3",
-          "match": "cataract",
+          "match": "cataract|phaco",
           "amount": 35000,
           "multiplier": {
             "match": "bilateral|both eyes",
@@ -190,7 +190,7 @@
           "id": "cataract",
           "label": "Cataract",
           "clause": "4.3",
-          "match": "cataract",
+          "match": "cataract|phaco",
           "amount": 30000,
           "multiplier": {
             "match": "bilateral|both eyes",

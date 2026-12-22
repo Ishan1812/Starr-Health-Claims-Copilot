@@ -224,3 +224,18 @@ def test_unknown_policy_goes_to_an_officer(files):
 def test_health_names_what_is_connected_without_showing_values():
     body = api.get("/api/health").json()
     assert (body["ok"], body["database"], body["languageModel"], body["core"], body["testHook"]) == (True, "ok", "missing", "set", "on")
+
+
+def test_demo_claims_do_not_count_as_earlier_copies():
+    from backend.repository import find_duplicate, save_fingerprints
+
+    prints = [("number", "ONLYDEMO123")]
+    ensure_schema()
+    files = [ClaimFile("a.txt", "text/plain", source_url="https://example.invalid/a.txt")]
+    ids = [processor.enqueue_claim(f"DUP-{demo}-{n}", "P", files, True, is_demo=demo) for n, demo in enumerate([True, False, False])]
+    with SessionLocal() as session:
+        for pk in ids[:2]:
+            save_fingerprints(session, pk, prints)
+        session.commit()
+        assert find_duplicate(session, ids[1], prints) == ""
+        assert find_duplicate(session, ids[2], prints) == "DUP-False-1"
