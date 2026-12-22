@@ -4,6 +4,7 @@ import functools
 import json
 import shutil
 import threading
+import time
 import uuid
 from datetime import timedelta
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -141,6 +142,44 @@ def test_a_crashed_worker_is_replaced(monkeypatch):
         session.commit()
     assert pk in processor.stalled_claims()
     assert processor.take_lease(pk)
+
+
+def test_a_frozen_worker_is_replaced_but_a_slow_one_is_not(monkeypatch):
+    monkeypatch.setattr(processor.get_settings(), "job_lease_seconds", 1)
+    pk = queue("SLOW-1")
+    token = processor.take_lease(pk)
+    with processor.heartbeat(pk, token):
+        time.sleep(1.8)
+        assert processor.take_lease(pk) == ""  # slow, but alive
+    time.sleep(1.2)
+    assert processor.take_lease(pk)
+
+
+def test_on_vercel_the_poll_finishes_a_stalled_job(monkeypatch):
+    from backend import main
+
+    pk = queue("VERCEL-1")
+    with SessionLocal() as session:
+        session.execute(update(Claim).where(Claim.id == pk).values(updated_at=processor.utcnow() - timedelta(minutes=1)))
+        session.commit()
+
+    def finish(claim_pk):
+        with SessionLocal() as session:
+            session.execute(update(Claim).where(Claim.id == claim_pk).values(status="failed", error="done in the request"))
+            session.commit()
+
+    monkeypatch.setattr(main.settings, "vercel", "1")
+    monkeypatch.setattr(main, "process_claim", finish)
+    assert api.get("/api/eval/claims/VERCEL-1").json() == {"status": "failed", "error": "done in the request"}
+
+
+def test_hosted_database_addresses():
+    from backend.db import normalized_database_url
+
+    assert (
+        normalized_database_url("postgres://u:p@host:6543/postgres?sslmode=require&supa=base-pooler.x")
+        == "postgresql+psycopg://u:p@host:6543/postgres?sslmode=require"
+    )
 
 
 def test_transient_failure_retries_then_reports(monkeypatch):

@@ -6,9 +6,11 @@ next status poll, dashboard refresh or sweeper takes the claim over. No separate
 
 import json
 import re
+import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from typing import Any
@@ -146,7 +148,7 @@ def stalled_claims(limit: int = 5) -> list[int]:
                 select(Claim.id)
                 .where(
                     or_(
-                        and_(Claim.status == "queued", Claim.updated_at < now - timedelta(seconds=15)),
+                        and_(Claim.status == "queued", Claim.updated_at < now - timedelta(seconds=8)),
                         and_(Claim.status == "processing", Claim.lease_until < now),
                     )
                 )
@@ -244,10 +246,40 @@ def evaluate(
 # --------------------------------------------------------------------------- worker
 
 
+@contextmanager
+def heartbeat(claim_pk: int, token: str):
+    """Renew the lease while this worker lives. If the host freezes it, renewal stops and another worker takes over."""
+    seconds, done = get_settings().job_lease_seconds, threading.Event()
+
+    def beat() -> None:
+        while not done.wait(seconds / 4):
+            try:
+                with SessionLocal() as session:
+                    session.execute(
+                        update(Claim)
+                        .where(Claim.id == claim_pk, Claim.lease_token == token, Claim.lease_until > utcnow())
+                        .values(lease_until=utcnow() + timedelta(seconds=seconds))
+                        .execution_options(synchronize_session=False)
+                    )
+                    session.commit()
+            except Exception:
+                continue  # the next beat, or the next saved step, renews it
+
+    thread = threading.Thread(target=beat, daemon=True)
+    thread.start()
+    try:
+        yield
+    finally:
+        done.set()
+        thread.join(timeout=5)
+
+
 def process_claim(claim_pk: int) -> None:
     settings = get_settings()
     while token := take_lease(claim_pk):
-        if not _run(claim_pk, token, settings):
+        with heartbeat(claim_pk, token):
+            again = _run(claim_pk, token, settings)
+        if not again:
             return
         time.sleep(2)
 

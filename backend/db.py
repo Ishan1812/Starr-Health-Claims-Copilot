@@ -17,7 +17,12 @@ def normalized_database_url(url: str) -> str:
         ("postgres://", "postgresql+psycopg://"),
     ):
         if url.startswith(prefix):
-            return target + url.removeprefix(prefix)
+            url = target + url.removeprefix(prefix)
+    if url.startswith("postgresql+psycopg://") and "?" in url:
+        # Hosted databases add their own markers (such as supa=...) that the driver refuses.
+        base, query = url.split("?", 1)
+        kept = [item for item in query.split("&") if item.split("=")[0] in {"sslmode", "channel_binding", "options", "application_name"}]
+        url = base + ("?" + "&".join(kept) if kept else "")
     return url
 
 

@@ -20,6 +20,10 @@ Gold set: 20/20 before and after. On the 412 stress cases, fully correct results
 - Document links could reach private addresses through a redirect or a DNS name.
 - Parallel local OCR overloaded the processor and could take minutes.
 
+### Changed
+- Job leases last 45 seconds and are renewed while the worker is alive, so an interrupted claim recovers sooner. On Vercel the next poll finishes it.
+- `POSTGRES_URL` works as the database address.
+
 ### Added
 - Highlights on the original page image for every field and charge.
 - A step-by-step calculation from billed to payable.

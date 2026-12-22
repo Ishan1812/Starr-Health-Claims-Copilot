@@ -21,7 +21,7 @@ The model is boxed in. Quotes that are not in the policy text are removed. A loc
 ## Pipeline
 
 1. **Intake.** The hook or an upload writes a row in `claims`. That row is the queue.
-2. **Lease.** A worker takes the row by writing a lease and renews it at each step. If the worker dies, the lease expires and the next poll, dashboard refresh or sweeper takes over. A job gets three attempts, and a stale worker cannot overwrite a newer result.
+2. **Lease.** A worker takes the row by writing a 45-second lease and keeps renewing it. If the worker dies or its host freezes it, the lease expires and the next poll, dashboard refresh or sweeper takes over. On Vercel that request finishes the job itself, because work left running after a response is not guaranteed there. A job gets three attempts, and a stale worker cannot overwrite a newer result.
 3. **OCR.** Documents are read in parallel. Text fragments are rebuilt into rows from their positions after removing tilt, so labels stay with their values on phone photos.
 4. **Pages.** Each page is classified, so one PDF can hold a bill, a discharge summary and an ID card.
 5. **Policy facts.** The SOAP core supplies plan, date of birth, sum insured and start date. If it is down, the job is retried. After the last attempt the claim becomes a query, because waiting periods cannot be checked.

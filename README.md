@@ -78,12 +78,22 @@ curl -X POST https://HOST/api/eval/claims -H 'Content-Type: application/json' \
 
 ## Deploy to Vercel
 
-1. Create a MySQL or PostgreSQL database in an India region.
-2. Import the repository. `vercel.json` builds the workbench and pins the API to Mumbai (`bom1`).
-3. Set the variables from `.env.example`, including `DATABASE_URL`, `EVAL_HOOK_ENABLED=true`, the Azure values and the core values. Tesseract is not available on Vercel, so Azure is required there.
-4. Deploy, open `/api/health`, then send one claim through the hook.
+1. In Vercel, choose **Add New > Project** and import this repository. Keep the settings it detects; `vercel.json` builds the workbench and pins the API to Mumbai (`bom1`).
+2. Add a PostgreSQL or MySQL database in an India region. Set `DATABASE_URL`, or let a database added in the Vercel dashboard set `POSTGRES_URL`. Use the pooled connection address.
+3. Add the other variables, for Production:
 
-Tables are created on first use. On Azure's free tier only the first two pages of a request are read, so longer PDFs are sent in parts automatically; use the standard tier for speed.
+   | Variable | Value |
+   |---|---|
+   | `EVAL_HOOK_ENABLED` | `true` |
+   | `AZURE_DI_ENDPOINT`, `AZURE_DI_KEY` | Document Intelligence. Required, because Tesseract is not available on Vercel |
+   | `FOUNDRY_BASE_URL`, `FOUNDRY_API_KEY`, `FOUNDRY_MODEL_DEPLOYMENT` | The language model |
+   | `CORE_URL`, `CORE_USERNAME`, `CORE_PASSWORD` | The SOAP core |
+   | `LLM_INPUT_COST_PER_1K_INR`, `LLM_OUTPUT_COST_PER_1K_INR` | See `.env.example` |
+
+4. Deploy, then open `/api/health`. `"database": "ok"` means the tables are ready; they are created on first use.
+5. Send one claim through the hook, using the production address.
+
+A variable changed later takes effect after a redeploy. On Azure's free tier only the first two pages of a request are read, so longer PDFs are sent in parts automatically; the standard tier is faster.
 
 ## Known limits
 

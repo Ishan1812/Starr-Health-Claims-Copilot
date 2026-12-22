@@ -1,12 +1,15 @@
 from functools import lru_cache
 
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    database_url: str = "mysql+pymysql://root:password@127.0.0.1:3306/starr_claims"
+    database_url: str = Field(
+        "sqlite:///./claims.db", validation_alias=AliasChoices("DATABASE_URL", "POSTGRES_URL")
+    )  # POSTGRES_URL is what a database added in the Vercel dashboard sets
     app_id: str = "starr-claims-local"
     app_secret: str = "development-only-change-me"
     eval_hook_enabled: bool = False
@@ -32,7 +35,7 @@ class Settings(BaseSettings):
     core_password: str = ""
 
     ocr_parallelism: int = 4
-    job_lease_seconds: int = 240
+    job_lease_seconds: int = 45  # renewed every few seconds while the worker is alive
     job_max_attempts: int = 3
     non_payable_partial_threshold_percent: float = 5.0
     llm_input_cost_per_1k_inr: float = 0.0

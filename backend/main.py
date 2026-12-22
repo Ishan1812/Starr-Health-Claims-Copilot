@@ -98,6 +98,14 @@ async def security_headers(request: Request, call_next):
     return response
 
 
+def resume(claim_pk: int, background: BackgroundTasks) -> None:
+    """Take over a stalled job. A serverless host may stop work once it has answered, so there the job runs first."""
+    if settings.vercel:
+        process_claim(claim_pk)
+    else:
+        background.add_task(process_claim, claim_pk)
+
+
 def iso(value: Any) -> str | None:
     return value.replace(tzinfo=UTC).isoformat() if isinstance(value, datetime) else None
 
@@ -210,11 +218,12 @@ def eval_status(claim_id: str, background: BackgroundTasks, session: Session = D
     claim = find_claim_by_claim_id(session, claim_id)
     if not claim:
         raise HTTPException(404, "Claim not found")
+    if claim.id in stalled_claims(50):  # its worker died: this poll takes the job over
+        resume(claim.id, background)
+        session.refresh(claim)
     if claim.status == "failed":
         return {"status": "failed", "error": claim.error}
     if claim.status != "ready" or not claim.result_json:
-        if claim.id in stalled_claims(50):  # its worker died: this poll takes the job over
-            background.add_task(process_claim, claim.id)
         return {"status": claim.status, "progress": claim.progress}
     result = parse_json(claim.result_json, {})
     return {
@@ -335,8 +344,8 @@ def document_page(document_id: int, session: Session = Depends(get_session)):
 
 @app.get("/api/workbench/claims")
 def workbench_claims(background: BackgroundTasks, session: Session = Depends(get_session)):
-    for claim_pk in stalled_claims(2):
-        background.add_task(process_claim, claim_pk)
+    for claim_pk in stalled_claims(1 if settings.vercel else 2):
+        resume(claim_pk, background)
     return [summary(claim) for claim in list_claims(session)]
 
 
