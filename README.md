@@ -159,7 +159,7 @@ Take the sample claim `DEMO-ROOM-RENT`: ₹39,700 billed, with a room at ₹8,00
 | **M7** | Change request | Prepared; it unlocks on 23 December | [One new rules file](docs/CHANGE_REQUESTS.md), rehearsed by a test |
 | **G1** | Reproducible evals | Done | `npm run eval`: F1, amount error, decision accuracy, OCR cost per claim and latency per step. Live claims also record LLM cost |
 | **G2** | Audit trail | Done | Automated and officer events, linked by hash |
-| **Bonus** | On-prem install | Built | [Docker Compose](docker-compose.yml) with local OCR |
+| **Bonus** | On-prem install | Done | [Docker Compose](docker-compose.yml) with local OCR. The five sample claims and a core decision ran through it |
 | **Bonus** | Officer chat on one claim | Done | Answers in the language of the question, with page citations |
 | **Bonus** | Handwritten Hindi | Not supported | Printed Hindi is. See [known limits](#known-limits) |
 
