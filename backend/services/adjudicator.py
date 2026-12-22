@@ -1,4 +1,4 @@
-"""Deterministic adjudication. No model output reaches this module."""
+"""Deterministic adjudication. The model sets nothing here; at most it located a missing field, checked against the page."""
 
 import calendar
 import re

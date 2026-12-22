@@ -1,7 +1,7 @@
 """Bounded language-model use: clause interpretation, evidence-checked field recovery and one-claim chat.
 
-Nothing returned here can change a payable amount or decision. Every quotation is checked against its source before it
-is shown or used.
+The model never sets an amount or a decision. It can locate a missing name, date or diagnosis, which the rules then use,
+but only when its quotation is really on the cited page. Every quotation is checked before it is shown or used.
 """
 
 import json
