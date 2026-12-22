@@ -8,6 +8,8 @@
 
 **Reads a hospital claim pack, applies the policy rules, flags fraud, and gives a claims officer a payable amount with a reason and a source for every line.** The officer decides, and the decision goes to the insurer's SOAP core.
 
+**[Open the live app](https://starr-health-claims-copilot.vercel.app)**
+
 ![A claim in the workbench, its calculation, a fraud case, an override and the audit trail](docs/images/walkthrough.gif)
 
 *Real screens from the app, running on the fictitious claims in [`samples/`](samples).*
