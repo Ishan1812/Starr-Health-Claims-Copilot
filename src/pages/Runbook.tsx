@@ -1,0 +1,29 @@
+import { AlertTriangle, ArrowRight, Braces, Cloud, Database, FileScan, Landmark, LockKeyhole, MessageSquareText, RotateCcw, ShieldCheck, Users } from "lucide-react";
+
+import { useCapabilities } from "@/api/client";
+
+const rollout = [
+  ["Day 1", "Baseline", "Time 20 claims done by hand, confirm India regions and replay the gold set."],
+  ["Day 2", "Shadow", "Officers decide as usual. The copilot runs beside them unseen, and results are compared."],
+  ["Day 3", "Assisted", "Officers see the recommendation and confirm or override. The core is updated by hand."],
+  ["Day 4", "Supervised writes", "Confirmed decisions go to the core and each one is read back. Rehearse an outage and a rollback."],
+  ["Day 5", "Review", "Compare with the baseline and decide on a wider rollout with the claims head."],
+];
+
+export default function Runbook() {
+  const capabilities = useCapabilities();
+  return <main className="page-container runbook-page">
+    <section className="page-intro"><div><p className="eyebrow">Rollout plan</p><h1>Five officers, five days, no core writes before day 4</h1><p>The copilot starts by watching. It earns each next step by meeting a measured target.</p></div><ShieldCheck size={44} strokeWidth={1.3} /></section>
+    <section className="architecture-section"><div className="section-heading"><span>Production architecture</span><small>Async, observable, human-controlled</small></div><div className="architecture-flow">{[
+      [FileScan, "Document intake", "URLs / uploads\nhash + dedupe"], [Cloud, "India OCR", "Azure DI\nqueued + retries"], [Braces, "Evidence + rules", "Sourced fields\ndeterministic ₹"], [MessageSquareText, "Bounded LLM", "Clause citations\nclaim-grounded chat"], [Landmark, "SOAP adapter", "Session renewal\nidempotent writes"], [Database, "Audit + evals", "Decision history\nlatency / cost / F1"],
+    ].map(([Icon, title, copy], index) => { const Component = Icon as typeof FileScan; return <div className="architecture-step" key={String(title)}><div><Component size={21} /><span>{String(index + 1).padStart(2, "0")}</span></div><strong>{String(title)}</strong><p>{String(copy).split("\n").map((line) => <span key={line}>{line}</span>)}</p>{index < 5 && <ArrowRight className="architecture-arrow" size={17} />}</div>; })}</div></section>
+    <section className="rollout-section"><div className="section-heading"><span>Five-officer rollout</span><small>Go/no-go evidence at each gate</small></div><div className="rollout-list">{rollout.map(([day, title, copy]) => <article key={day}><span>{day}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
+    <section className="runbook-grid">
+      <div className="runbook-block"><Users size={22} /><h2>Pilot success scorecard</h2><ul><li><strong>Agreement:</strong> officers agree with at least 90% of recommendations.</li><li><strong>Payable exactness:</strong> right on at least 95% of double-checked claims.</li><li><strong>Officer turnaround:</strong> median under 4 hours, against 4 days today.</li><li><strong>Fraud:</strong> at least 95% of planted cases caught, false alarms under 5%.</li><li><strong>Safety:</strong> every core write approved by an officer and reconciled.</li></ul><p className="small-note">These are targets for the pilot, not results.</p></div>
+      <div className="runbook-block"><LockKeyhole size={22} /><h2>India data boundary</h2><ul><li>Run the application in Mumbai: Vercel functions are pinned to <code>bom1</code>; select India regions for Azure DI and Foundry.</li><li>Keep the database, backups and logs in India, with no failover outside it.</li><li>Credentials stay on the server. The browser never sees an Azure or core password.</li><li>Originals and OCR text stay in the same India-region database; delete pilot data after 90 days.</li><li>Confirm the region of every resource before real claim data is used.</li></ul></div>
+      <div className="runbook-block"><AlertTriangle size={22} /><h2>Risks & reversible controls</h2><ul><li><strong>OCR drift:</strong> required-field queries, confidence telemetry and officer correction.</li><li><strong>Policy misread:</strong> versioned code, exact clause text, regression eval before release.</li><li><strong>Duplicate SOAP writes:</strong> stable RequestId and submission ledger.</li><li><strong>Worker crash:</strong> each job holds a lease in the database; when it runs out, another worker takes over.</li><li><strong>Scope change:</strong> configuration plus fixtures, changelog and gold replay before rollout.</li></ul></div>
+      <div className="runbook-block"><RotateCcw size={22} /><h2>Mid-week change contract</h2><p>A change is a new rules file with an effective date. Claims admitted before that date keep the old rules. Add cases, run the evaluation, record the difference in the changelog, then release.</p><div className="change-status"><span>Current version</span><strong>{capabilities.data?.rulesVersion ?? "…"}</strong><span>Next gate</span><strong>Change request + updated evals</strong></div><p className="small-note">The change request opens on 23 December.</p></div>
+    </section>
+    <section className="authority-section"><div><p className="eyebrow">Decision authority</p><h2>What the language model may not do</h2></div><div className="authority-table"><div><strong>Deterministic code owns</strong><span>Every rupee, co-pay order, waiting periods, sub-limits, date checks, duplicate detection and the recommendation.</span></div><div><strong>LLM assists with</strong><span>Explaining clauses, noting ambiguity, locating a field the parser missed (only if its quote is on the page), and answering questions about one claim.</span></div><div><strong>Officer alone owns</strong><span>Overrides, approval, core submission, and resolution of integrity queries.</span></div></div></section>
+  </main>;
+}

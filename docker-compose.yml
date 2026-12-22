@@ -1,0 +1,45 @@
+# On-prem install: no data leaves the machine unless Azure or Foundry keys are set in .env.
+# Without CORE_URL the app talks to the bundled mock core, so the whole flow can be tried offline.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-starr-local-only}
+      MYSQL_DATABASE: starr_claims
+    volumes:
+      - claims_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  mock-core:
+    build: .
+    command: ["python", "scripts/mock_core.py"]
+    healthcheck:
+      disable: true
+    environment:
+      MOCK_CORE_HOST: 0.0.0.0
+  app:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mock-core:
+        condition: service_started
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: mysql://root:${MYSQL_ROOT_PASSWORD:-starr-local-only}@mysql:3306/starr_claims?charset=utf8mb4
+      EVAL_HOOK_ENABLED: ${EVAL_HOOK_ENABLED:-true}
+      CORE_URL: ${CORE_URL:-http://mock-core:8090}
+      CORE_USERNAME: ${CORE_USERNAME:-demo}
+      CORE_PASSWORD: ${CORE_PASSWORD:-demo}
+      AZURE_DI_ENDPOINT: ${AZURE_DI_ENDPOINT:-}
+      AZURE_DI_KEY: ${AZURE_DI_KEY:-}
+      FOUNDRY_BASE_URL: ${FOUNDRY_BASE_URL:-}
+      FOUNDRY_API_KEY: ${FOUNDRY_API_KEY:-}
+      FOUNDRY_MODEL_DEPLOYMENT: ${FOUNDRY_MODEL_DEPLOYMENT:-}
+    ports:
+      - "3000:3000"
+volumes:
+  claims_mysql:

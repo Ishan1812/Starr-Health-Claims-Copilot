@@ -1,0 +1,70 @@
+# Changelog
+
+## 2026-12-22.v3 — 22 December 2026
+
+Gold set: 20/20 before and after. On the 412 stress cases, fully correct results went from 272 to 412.
+
+### Fixed
+- Several documents in one PDF were treated as a single document. Pages are now classified one by one.
+- Bills running over two pages lost their charges.
+- `network: false` skipped the core lookup, and with it the waiting periods. It now only describes the hospital.
+- A claim with an unreachable core could be approved without checking waiting periods. It is now retried, then queried.
+- Two people sharing a surname (Anita and Kavita Joshi) were accepted as the same person.
+- An original claim could be flagged as a duplicate of its own copy. Only the later claim is flagged now.
+- A bill reused with a new bill number was missed.
+- Sending a claim ID again with new files returned the old result.
+- A claim whose worker crashed stayed in "processing" for ever.
+- SOAP retries multiplied inside each other. They are now limited to four attempts.
+- Changing the remarks created a second core submission for the same decision.
+- The web server could be asked for files outside the site folder.
+- Document links could reach private addresses through a redirect or a DNS name.
+- Parallel local OCR overloaded the processor and could take minutes.
+
+### Added
+- Highlights on the original page image for every field and charge.
+- A step-by-step calculation from billed to payable.
+- Printed Hindi bills and discharge summaries.
+- Rules as versioned files with effective dates.
+- Stress evaluation, a mock SOAP core, fictitious sample claims and continuous integration.
+- Audit events linked by hash, officer turnaround, and a comparison with the core.
+- PostgreSQL and SQLite support. Originals are stored in the database, so any instance can process or show them.
+
+- Clause interpretation and officer chat checked against a live gpt-4.1 deployment. The endpoint can be pasted exactly as the Azure portal shows it.
+
+### Removed
+- A claim in the README that Azure reads handwritten Hindi. It does not.
+
+## 2026-12-22.v2-python — 22 December 2026
+
+### Changed
+- Rewrote the complete backend in **Python** while preserving the verified behavior and database schema.
+- Replaced Hono/tRPC with **FastAPI + Pydantic + SQLAlchemy + PyMySQL**.
+- Replaced TypeScript OCR, adjudication, SOAP, Foundry, queue and evaluation services with Python modules.
+- Replaced the frontend's tRPC transport with REST calls through React Query.
+- Added automatic FastAPI OpenAPI documentation at `/api/docs`.
+- Rebuilt Docker around Python/Uvicorn and configured Vercel's Python function entry at `api/index.py`.
+
+### Verified
+- Python regression suite: 11/11 tests passing.
+- Python gold evaluation: 20/20 decisions, 20/20 exact payable amounts, 100% field-level F1.
+- Python evaluator URL claim completed with the expected approve decision and ₹84,400 payable amount.
+- Python multipart upload processed asynchronously and correctly queried an incomplete pack.
+- Python SOAP submission and status reconciliation verified.
+- React/FastAPI desktop and mobile workbench verified with zero console errors.
+
+## 2026-12-22.v1 — 22 December 2026
+
+### Added
+- Asynchronous URL and multi-file ingestion with retries, progress, page classification, hashes and exact-page deduplication.
+- Azure Document Intelligence and local Tesseract OCR adapters with sourced fields and itemized charges.
+- Deterministic, versioned Smart, Family and Senior rules: non-payables, room caps, proportionate deductions, waiting periods, cataract sub-limits, co-pay and sum-insured cap.
+- Cross-document fraud and quality signals, including cross-claim hash and bill-number duplicate checks.
+- Officer queue, source highlighting, line-level reasons, mandatory-reason overrides, audit history and grounded claim chat.
+- SOAP login/session renewal, transient retries, stable RequestId submission and read-back reconciliation.
+- Exact evaluator hook, reproducible 20-claim evaluation, per-step latency and configurable cost estimates.
+- Vercel configuration, installable PWA and Docker Compose on-prem demo.
+
+### Change-request readiness
+- New claim types and co-pay rules belong in `backend/services/policies.py` with a new rules version.
+- Add positive/negative fixtures, run `pytest -q` and `npm run eval`, and document expected metric deltas here.
+- The locked future change request is not represented as complete before its actual contents are available.

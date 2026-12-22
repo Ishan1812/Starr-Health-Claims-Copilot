@@ -1,0 +1,1690 @@
+[
+ {
+  "claim_id": "CLM001",
+  "policy_number": "STH2400074",
+  "expected": {
+   "decision": "approve",
+   "payable_amount": 51300,
+   "fields": {
+    "patient_name": "Geeta Menon",
+    "admission_date": "2026-11-21",
+    "discharge_date": "2026-11-27",
+    "diagnosis": "Dengue fever",
+    "total_billed": 51950
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2400074",
+   "plan": "SMART",
+   "memberName": "Geeta Menon",
+   "age": 52,
+   "gender": "F",
+   "dateOfBirth": "1974-03-09",
+   "sumInsured": 500000,
+   "firstPolicyStartDate": "2024-01-20",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "c4b9aa8d3d1b7f7bf9463df6bb320cfa11a1a1c440cdbdee5602bcd1aae4fb76",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\n\nChennai | GSTIN 27AAACS9234Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: APO/2026/17113\n\nBill Date: 2026-11-27\n\nPatient: Geeta Menon\n\nAge / Sex: 52/F\n\nPolicy No: STH2400074\n\nAdmitted: 2026-11-21\n\nDischarged: 2026-11-27\n\nRoom: Single room @ Rs 5,000/day x 6\n\nParticulars Amount (Rs)\nRoom rent 30,000.00\nNursing charges 4,800.00\nDoctor visit charges 7,200.00\nPharmacy 5,300.00\nDiagnostics 2,800.00\nConsumables 1,200.00\nDiet charges for attendant 400.00\nGloves 250.00\nTOTAL 51,950.00\n\nAuthorised signatory\n\n¢. Patil\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_5569.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "f818f8e69ef31f3a376454e03308df238e173a0d2d80d49899d44d8248d10424",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember:\nPolicy No:\nPlan:\n\nDOB:\n\nSum insured:\n\nGeeta Menon\nSTH2400074\n\nStarr Smart Health\n1974-03-09\n\nRs 500,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_03.pdf",
+    "content_type": "application/pdf",
+    "sha256": "37666149ea923a5352a5c91dc4068721546d0408a4094094fa8f3936b5e4d29c",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\nDISCHARGE SUMMARY\n\nName: Geeta Menon\nAge: 52 years\nSex: F\n\nIP No: 1P402230\n\nDate of admission: 2026-11-21\nDate of discharge: 2026-11-27\n\nDiagnosis: Dengue fever (A90)\nProcedure: Medical management\nTreating doctor: Dr. K. Raman\n\nCourse in hospital:\n\nPatient presented with symptoms of dengue fever.\nMedical management done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_4265.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "cca979389b7cbe4c1856b46e479af168f95fbfb661b5a8f6dae901daea5a5a4a",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. P. Sinha MBBS, MS\n\nApotio Lite Clinic\n\nName: Geeta Menon\nDate: 2026-11-27\n\nRx Tab Ibuprofen 400 COS\nRx Tab Pantoprazole 40 1-0-0 x #d\n\nRx Cap Amoxiclav 625 1-0-1 x 5d\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_05.pdf",
+    "content_type": "application/pdf",
+    "sha256": "1181d85017f1e525bc33d3da6cb708b88b3dac014da31719cf92b7fd2daecce0",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Precision Diagnostics Lab\n\nPatient: Geeta Menon Collected: 2026-11-21\n\nHaemoglobin 14.0 g/dL\nTotal WBC 7476 /cumm\nPlatelets 126064 /cumm\n\nCreatinine 1.23 mg/dL\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM002",
+  "policy_number": "STH2401147",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 29900,
+   "fields": {
+    "patient_name": "Dinesh Naidu",
+    "admission_date": "2026-10-02",
+    "discharge_date": "2026-10-04",
+    "diagnosis": "Pneumonia",
+    "total_billed": 32900
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2401147",
+   "plan": "SMART",
+   "memberName": "Dinesh Naidu",
+   "age": 41,
+   "gender": "M",
+   "dateOfBirth": "1985-12-10",
+   "sumInsured": 300000,
+   "firstPolicyStartDate": "2022-06-07",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "b61d2ab60204c602cbd12eb8b0253b28f746d8a4881da010fc38f42b9357ee3c",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Precision Diagnostics Lab\n\nPatient: Dinesh Naidu Collected: 2026-10-02\n\nHaemoglobin 11.8 g/dL\nTotal WBC 7658 /cumm\nPlatelets 271920 /cumm\n\nCreatinine 1.27 mg/dL\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_2771.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "5b69641c4a08c9924fce2e27f9e124021f07f20606f605c8f356d08f7fbd17f7",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "——————————————\n\nSTARR HEALTH INSURANCE\n\nMember: Dinesh Naidu\nPolicy No: STH2401147\nPlan: Starr Smart Health\nDOB: . ~ 1985-12-10\n\nSum insured: Rs 300,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_03.pdf",
+    "content_type": "application/pdf",
+    "sha256": "7688ab23b25510828bb26cb3e922886c67d0985e0c1c7d3fab26c6a8912dd2a6",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\nDISCHARGE SUMMARY\n\nName: Dinesh Naidu\n\nAge: 41 years\n\nSex: M\n\nIP No: IP951972\n\nDate of admission: 2026-10-02\n\nDate of discharge: 2026-10-04\nDiagnosis: Pneumonia (J18.9)\nProcedure: Medical management\nTreating doctor: Dr. P. Sinha\n\nCourse in hospital:\n\nPatient presented with symptoms of pneumonia.\nMedical management done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "345c5e566e638895187a31649db018ec98f6dc143ba8f8ffe33f8f76c5241523",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\nPune | GSTIN 27AAACS272101Z5\n\nFINAL BILL / INVOICE\n\nBill No: SUN/2026/52229\n\nBill Date: 2026-10-04\n\nPatient: Dinesh Naidu\n\nAge / Sex: 41/M\n\nPolicy No: STH2401147\n\nAdmitted: 2026-10-02\n\nDischarged: 2026-10-04\n\nRoom: ICU @ Rs 5,400/day x 2\n\nParticulars Amount (Rs)\nRoom rent 10,800.00\nNursing charges 1,600.00\nDoctor visit charges 2,400.00\nPharmacy 4,500.00\nDiagnostics 7,000.00\nConsumables 3,600.00\nToiletries 1,200.00\nDiet charges for attendant 1,200.00\nAttendant charges 600.00\nTOTAL 32,900.00\n\nAuthorised signatory\n\ncS Pat if\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_3993.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "fb062be96b80b55b24474220430df124870e9b49b5acafcf6a98bb66482d0cb2",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. A. Mehta MBBS, MS\n\nSunrise Multispeciality Hospital\n\nName: Dinech Naidu\nDate: 2026-10-04\n\nRx Moxiloxacin eye drops 4 times x 2 wk\nRx Tab Pantoprazcl 40 1-0-0 x ?d\n\nRx Tab Paracetamol 650 1-4-1 x Sd\n\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM003",
+  "policy_number": "STH2402405",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 83767,
+   "fields": {
+    "patient_name": "Venkat Pillai",
+    "admission_date": "2026-11-21",
+    "discharge_date": "2026-11-27",
+    "diagnosis": "Dengue fever",
+    "total_billed": 139300
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2402405",
+   "plan": "SMART",
+   "memberName": "Venkat Pillai",
+   "age": 50,
+   "gender": "M",
+   "dateOfBirth": "1976-04-23",
+   "sumInsured": 1000000,
+   "firstPolicyStartDate": "2022-12-23",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "319ff0cef2ce80ebeb914692f8a0f1280db258662bc2fbb9407c5898192ff458",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\nDISCHARGE SUMMARY\n\nName: Venkat Pillai\n\nAge: 50 years\n\nSex: M\n\nIP No: IP372019\n\nDate of admission: 2026-11-21\n\nDate of discharge: 2026-11-27\nDiagnosis: Dengue fever (A90)\nProcedure: Medical management\nTreating doctor: Dr. P. Sinha\n\nCourse in hospital:\n\nPatient presented with symptoms of dengue fever.\nMedical management done. Recavery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_2242.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "6b9533935facf21ef193f890d464c6cdd4754a526e5746c18f5b20cb1890b1ce",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember: Venkat Pillai\n\nPolicy No: $TH2402405\nPlan: Starr Smart Health\nDOB: 1976-04-23\n\nSum insured: Rs 1,000,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_03.pdf",
+    "content_type": "application/pdf",
+    "sha256": "330db879703aa168160cbf9e361c89cc63517b74e56c738af98eb96acee71a74",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\n\nChennai | GSTIN 27AAACS8112Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: APO/2026/31199\n\nBill Date: 2026-11-27\n\nPatient: Venkat Pillai\n\nAge / Sex: 50/M\n\nPolicy No: STH2402405\n\nAdmitted: 2026-11-21\n\nDischarged: 2026-11-27\n\nRoom: Single room @ Rs 18,000/day x 6\n\nParticulars Amount (Rs)\nRoom rent 108,000.00\nNursing charges 4,800.00\nDoctor visit charges 7,200.00\nPharmacy 11,100.00\nDiagnostics 4,800.00\nConsumables 1,200.00\nAdmission kit 1,200.00\nCosmetic charges 400.00\nAttendant charges 600.00\nTOTAL 139,300.00\n\nAuthorised signatory\n\n(4 Patil\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_6233.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "c7ca4641ce67b05cf0907e5e6baf308ab8442e084978c356c8abc7e174083dbd",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. A. Mehta MBBS, MS\n\nApollo Lite Clinic\n\nName: Venkat Pillac\n- Date: 2026-11-27\n\nRx\nkx\nRx\n\nTab Pantoprazole 40 1-0-9 x ?d\nTab Ibuprofen 400 SOS\nTab Paracetamol 650 4-1-1 x 5d\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_05.pdf",
+    "content_type": "application/pdf",
+    "sha256": "c01e5be026d3ce8e21b5fad38f2dd71bc78ce0252ce0dd3fe068ff100fcc68cb",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Precision Diagnostics Lab\n\nPatient: Venkat Pillai | Collected: 2026-11-21\n\nHaemoglobin 10.5 g/dL\nTotal WBC 6418 /cumm\nPlatelets 114373 /cumm\n\nCreatinine 0.78 mg/dL\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM004",
+  "policy_number": "STH2400222",
+  "expected": {
+   "decision": "approve",
+   "payable_amount": 35700,
+   "fields": {
+    "patient_name": "Lalitha Bhatt",
+    "admission_date": "2026-10-04",
+    "discharge_date": "2026-10-07",
+    "diagnosis": "Typhoid fever",
+    "total_billed": 35950
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2400222",
+   "plan": "FAMILY",
+   "memberName": "Lalitha Bhatt",
+   "age": 38,
+   "gender": "F",
+   "dateOfBirth": "1988-01-10",
+   "sumInsured": 1000000,
+   "firstPolicyStartDate": "2023-11-15",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "2e7e527f14b5aeb055633b1f6cb8fdb4d12ac5cf7adc721aa21eb7dbf3b0eafe",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\nPune | GSTIN 27AAACS4607Q1Z5\n\n’ FINAL BILL / INVOICE\n\nBill No: : SUN/2026/91722\n\nBill Date: 2026-10-07\n\nPatient: Lalitha Bhatt\n\nAge / Sex: 38/F\n\nPolicy No: STH2400222\n\nAdmitted: 2026-10-04\n\nDischarged: 2026-10-07\n\nRoom: Single room @ Rs 4,200/day x 3\n\nParticulars Amount (Rs)\nRoom rent 12,600.00\nNursing charges 2,400.00\nDoctor visit charges 3,600.00\nPharmacy 8,700.00\nDiagnostics 3,700.00\nConsumables 4,700.00\nDocumentation charges 250.00\nTOTAL 35,950.00\n\nAuthorised signatory\n\n¢ Patil\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_6169.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "5d5975d13e3cf62e8b9e530f4cefef235ce623a3ed27865d3b9692dc16a618de",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember:\nPolicy No:\nPlan:\n\nDOB:\n\nSum insured:\n\nLalitha Bhatt\nSTH2400222\n\nStarr Family Floater\n1988-01-10\n\nRs 1,000,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_03.pdf",
+    "content_type": "application/pdf",
+    "sha256": "47594b7f43e5e0183f14350699c216d900951cefc974a4b169de320119420e57",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\nDISCHARGE SUMMARY\n\nName: Lalitha Bhatt\n\nAge: 38 years\n\nSex: F\n\nIP No: 1P956254\n\nDate of admission: 2026-10-04\n\nDate of discharge: 2026-10-07\nDiagnosis: Typhoid fever (A01.0)\nProcedure: Medical management\nTreating doctor: Dr. P. Sinha\n\nCourse in hospital:\n\nPatient presented with symptoms of typhoid fever.\nMedical management done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_1800.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "cf9440dc0c15cdc36e7558906b4a471744f2334e0d8ce0b69c85e849cec2498e",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. K. Raman MBBS, MS\n\nSunrise Multispeciality Hospital]\n\nName: Lalitha Bhatt\nDate: 2026-10-07\n\nRx Tab Paracetamol 650 1-1-7 x 5d\nkx Tab Lbuprofen 900 SOS\nRe Moxifloxacin eye drops ¥ times x 2 wk\n\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM005",
+  "policy_number": "STH2402479",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 33733,
+   "fields": {
+    "patient_name": "Mohan Joshi",
+    "admission_date": "2026-10-04",
+    "discharge_date": "2026-10-07",
+    "diagnosis": "Pneumonia",
+    "total_billed": 53200
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2402479",
+   "plan": "FAMILY",
+   "memberName": "Mohan Joshi",
+   "age": 36,
+   "gender": "M",
+   "dateOfBirth": "1990-01-26",
+   "sumInsured": 500000,
+   "firstPolicyStartDate": "2023-11-08",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "IMG_8625.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "cd5fd4ca8e381a3114ee678bf368bb248a718541a992b5034b42ca1719309597",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\n\nDISCHARGE SUMMARY\n\nName: Mohan Joshi\n\nAge: 36 years\n\nSex: Moe.\n\nIP No: 1p361055\n\nDate of admission: 2026-10-04\n\nDate of discharge: 2026-10-07\nDiagnosis: Pneumonia (J18.9)\nProcedure: Medical management\nTreating doctor: Dr. S. Kapoor\n\nCourse in hospital:\n\nPatient presented with symptoms of pneu monia.\nMedical management done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days. s\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_8235.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "299763c662eca6980e25bd31b07dc07180aa05cafbcf58b40b5a67aec38a94d1",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. P. Sinha MBBS, MS\n\nSunrise Multispeciality Hospital\n\n‘Name: Mohan Joshi\nDate: 2026-10-07\n\nRx Tab Pantoprazole 40 1-0-0 x #d\nRe Syp Lactulose 15ml HS\n\nRx Moxifloxacin eye drops ¥ times x 2 wk\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_4207.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "051d1bd2f750820abe6fdfdeb2973cb86a4fc377c6b183ca5f17a7415313532a",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember:\nPolicy No:\nPlan:\n\nDOB:\n\nSum insured:\n\nMohan Joshi\nSTH2402479\n\nStarr Family Floater\n\n1990-01-26\n\nRs 500,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "73c96cca822f044d848bcdb08036474f07ad4b1b1cccd5bdc47592b677068dfb",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\nPune. | GSTIN 27AAACS4025Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: SUN/2026/42934\n\nBill Date: 2026-10-07\n\nPatient: Mohan Joshi\n\nAge / Sex: 36/M\n\nPolicy No: STH2402479\n\nAdmitted: 2026-10-04\n\nDischarged: 2026-10-07\n\nRoom: Single room @ Rs 10,800/day x 3\n\nParticulars Amount (Rs)\nRoom rent 32,400.00\nNursing charges 2,400.00\nDoctor visit charges 3,600.00\nPharmacy 7,700.00\nDiagnostics 2,900.00\nConsumables 1,800.00\nAdmission kit 1,200.00\nAttendant charges 1,200.00\nTOTAL 53,200.00\n\nAuthorised signatory\n\n¢. Patil\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM006",
+  "policy_number": "STH2402516",
+  "expected": {
+   "decision": "approve",
+   "payable_amount": 84400,
+   "fields": {
+    "patient_name": "Anita Iyer",
+    "admission_date": "2026-11-05",
+    "discharge_date": "2026-11-07",
+    "diagnosis": "Acute appendicitis",
+    "total_billed": 85600
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2402516",
+   "plan": "FAMILY",
+   "memberName": "Anita Iyer",
+   "age": 60,
+   "gender": "F",
+   "dateOfBirth": "1966-08-02",
+   "sumInsured": 300000,
+   "firstPolicyStartDate": "2022-08-21",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "87039e37457b2e5fed0e176674c3ba9a0f139701eb854c7591b2a3d456ab42f8",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\nDISCHARGE SUMMARY\n\nName: Anita lyer\n\nAge: 60 years\n\nSex: F\n\nIP No: 1P721899\n\nDate of admission: 2026-11-05\n\nDate of discharge: 2026-11-07\n\nDiagnosis: Acute appendicitis (K35.8)\nProcedure: Laparoscopic appendectomy\nTreating doctor: Dr. K. Raman\n\nCourse in hospital:\n\nPatient presented with symptoms of acute appendicitis.\nLaparoscopic appendectomy done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_02.pdf",
+    "content_type": "application/pdf",
+    "sha256": "b724c83482a99ac9d667e492eeb8e99cd6438f8126755bd0f00300d3e5087c97",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\nPune | GSTIN 27AAACS4937Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: SUN/2026/84995\n\nBill Date: 2026-11-07\n\nPatient: Anita lyer\n\nAge / Sex: 60/F\n\nPolicy No: STH2402516\n\nAdmitted: 2026-11-05\n\nDischarged: 2026-11-07\n\nRoom: Single room @ Rs 6,000/day x 2\n\nParticulars Amount (Rs)\nRoom rent 12,000.00\nNursing charges 1,600.00\nDoctor visit charges 2,400.00\nSurgeon fees 35,000.00\nAnaesthetist fees 6,000.00\nOT charges ; 12,000.00\nPharmacy 10,300.00\nDiagnostics 2,700.00\nConsumables 2,400.00\nAttendant charges 1,200.00\nTOTAL 85,600.00\n\nAuthorised signatory\n\n(¢ Patil\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_5535.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "982852c830cd70801c86803e716a842a7d181591a51f8fd465c63b205518cad2",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. A. Mehta MBBS, MS\n\nSunrise Multispeciality Hospital\n\nName: Anita Li yer\nDate: 2026-11-07\n\nRx Syp Lactulose 15ml HS\nRx Cap Amoxiclav 625 1-0-4 x 5d\nRx Moxifloxacin eye drops ¥ times x 2 wk\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_8362.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "f015254084989d47817265b4a5feacf83080364806387486a140859dfa36e2cd",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember:\nPolicy No:\nPlan:\nDOB:\n\nSum insured:\n\nAnita lyer\nSTH2402516\n\nStarr Family Floater\n1966-08-02\n\nRs 300,000\n\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM007",
+  "policy_number": "STH2401221",
+  "expected": {
+   "decision": "approve",
+   "payable_amount": 83900,
+   "fields": {
+    "patient_name": "Naveen Iyer",
+    "admission_date": "2026-10-14",
+    "discharge_date": "2026-10-20",
+    "diagnosis": "Pneumonia",
+    "total_billed": 84900
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2401221",
+   "plan": "FAMILY",
+   "memberName": "Naveen Iyer",
+   "age": 56,
+   "gender": "M",
+   "dateOfBirth": "1970-06-13",
+   "sumInsured": 300000,
+   "firstPolicyStartDate": "2024-05-31",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "5ed1b77353ca5af6fdf80c57b1fa06fd6e1617d734023ee3fd214f04984fec0d",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\n\nChennai. |..GSTIN 27AAACS2009Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: APO/2026/65010\n\nBill Date: 2026-10-20\n\nPatient: Naveen lyer\n\nAge / Sex: 56/M\n\nPolicy No: STH2401221\n\nAdmitted: 2026-10-14\n\nDischarged: 2026-10-20\n\nRoom: ICU @ Rs 8,400/day x 6\n\nParticulars Amount (Rs)\nRoom rent 50,400.00\nNursing charges : 4,800.00\nDoctor visit charges 7,200.00\nPharmacy 11,100.00\nDiagnostics 6,400.00\nConsumables 4,000.00\nToiletries © 400.00\nDiet charges for attendant 600.00\nTOTAL 84,900.00\n\nAuthorised signatory\n\n¢. Pat: il\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_02.pdf",
+    "content_type": "application/pdf",
+    "sha256": "f4f1485166651d3cd6af9da47707e18fbb4c3524a6beba911abc678ddf03353e",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\n\nChennai. |..GSTIN 27AAACS2009Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: APO/2026/65010\n\nBill Date: 2026-10-20\n\nPatient: Naveen lyer\n\nAge / Sex: 56/M\n\nPolicy No: STH2401221\n\nAdmitted: 2026-10-14\n\nDischarged: 2026-10-20\n\nRoom: ICU @ Rs 8,400/day x 6\n\nParticulars Amount (Rs)\nRoom rent 50,400.00\nNursing charges : 4,800.00\nDoctor visit charges 7,200.00\nPharmacy 11,100.00\nDiagnostics 6,400.00\nConsumables 4,000.00\nToiletries © 400.00\nDiet charges for attendant 600.00\nTOTAL 84,900.00\n\nAuthorised signatory\n\n¢. Pat: il\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_7425.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "3ed132217b9e5917dbbfca248f2f54785a421c304cc4b9a676475feea85aff5e",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. A. Mehta MBBS, MS\n\nApollo Lite. Clinic\n\nName: Naveen Iyer\nDate: 2026-10-20\n\nRx Syp Lactuloce 15m! HS\nkx Cap Amoxiclav 625 1-0-1 x 5d\n\nRx Moxitloxacin eye drops 4 times x 2 wk\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_9146.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "d3a8fe28163e09870a4de85f2b4616d4a328310c9312d1f7a5b27f77dba52e79",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "————————————\n\nSTARR HEALTH INSURANCE\n\nMember: | Naveen lyer\n\nPolicy No: STH2401221\nPlan: Starr Family Floater\nDOB: 1970-06-13\n\nSum insured: Rs 300,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_05.pdf",
+    "content_type": "application/pdf",
+    "sha256": "3e49e81f9940bcc2a8dc188ab990903d703fd5ab086b515c44b4a4b26913a0b5",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\nDISCHARGE SUMMARY\n\nName: Naveen lyer\n\nAge: 56 years\n\nSex: M\n\nIP No: IP548552\n\nDate of admission: 2026-10-14\n\nDate of discharge: 2026-10-20\nDiagnosis: Pneumonia (J18.9)\nProcedure: Medical management\nTreating doctor: Dr. S. Kapoor\n\nCourse in hospital:\n\nPatient presented with symptoms of pneumonia.\nMedical management done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM008",
+  "policy_number": "STH2402072",
+  "expected": {
+   "decision": "query",
+   "payable_amount": 43743,
+   "fields": {
+    "patient_name": "Arvind Rao",
+    "admission_date": "2026-11-17",
+    "discharge_date": "2026-11-22",
+    "diagnosis": "Dengue fever",
+    "total_billed": 57250
+   },
+   "fraud_flags": [
+    "total_mismatch"
+   ]
+  },
+  "policy": {
+   "policyNumber": "STH2402072",
+   "plan": "SMART",
+   "memberName": "Arvind Rao",
+   "age": 35,
+   "gender": "M",
+   "dateOfBirth": "1991-05-16",
+   "sumInsured": 500000,
+   "firstPolicyStartDate": "2023-07-15",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "IMG_6120.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "d052dbda14343ca1d809ec65fff1f64eddf5b6487a2eb1538dd069af992f1f9a",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember:\nPolicy No:\n\nPlan:\n\nDOB:\n\nsum insured:\n\nArvind Rao\nSTH2402072\n\nStarr Smart Health\n1991-05-16\n\nRs 500,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_02.pdf",
+    "content_type": "application/pdf",
+    "sha256": "497a30dccc79ef3023959104e56ba10c3ac8c0cd98ead5566234730c912981ec",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\nDISCHARGE SUMMARY\n\nName: Arvind Rao\nAge: 35 years\n\n' Sex: M\nIP No: IP168532\n\nDate of admission: 2026-11-17\nDate of discharge: 2026-11-22\n\nDiagnosis: Dengue fever (A90)\nProcedure: Medical management\nTreating doctor: Dr. K. Raman\n\nCourse in hospital:\n\nPatient presented with symptoms of dengue fever.\nMedical management done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_9360.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "eae58bf1a38e6664805127a628795d0f0f73698527546b3d50857525e0d36f8b",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. A. Mehta MBBS, MS\n\nApollo Lite Clinic\n\nName: Arvind Rao\n\nDate: 2026-11-22\nRx Tab Pantoprazole 40 1-0-0 x ?d\nRx Tab Paracetamol 650 1-1-1 x Sd\nRx Tab [buprofen 400 SOS\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "ff6ecd135463a765cb9ba972bdc1c133df7dcf78a7c3c8af6f41d8f6115d1b62",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\n\nChennai | GSTIN 27AAACS9538Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: APO/2026/61571\n\nBill Date: 2026-11-22\n\nPatient: Arvind Rao\n\nAge / Sex: 357M\n\nPolicy No: STH2402072\n\nAdmitted: 2026-11-17\n\nDischarged: 2026-11-22\n\nRoom: Single room @ Rs 7,000/day x 5\n\nParticulars Amount (Rs)\nRoom rent 35,000.00\nNursing charges 4,000.00\nDoctor visit charges 6,000.00\nPharmacy 3,100.00\nDiagnostics 4,400.00\nConsumables 4,100.00\nCosmetic charges 250.00\nTelephone charges 400.00\nTOTAL 97,250.00\n\nAuthorised signatory\n\ng Patil\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM009",
+  "policy_number": "STH2400555",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 100080,
+   "fields": {
+    "patient_name": "Arvind Chauhan",
+    "admission_date": "2026-10-22",
+    "discharge_date": "2026-10-28",
+    "diagnosis": "Fracture of radius",
+    "total_billed": 125700
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2400555",
+   "plan": "SENIOR",
+   "memberName": "Arvind Chauhan",
+   "age": 63,
+   "gender": "M",
+   "dateOfBirth": "1963-01-08",
+   "sumInsured": 500000,
+   "firstPolicyStartDate": "2026-02-16",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "6026fa8e09d308d13e751218a30ba8a15452caec83c1099bf274443783f59790",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Precision Diagnostics Lab\n\nPatient: Arvind Chauhan Collected: 2026-10-22\n\nHaemoglobin 14.5 g/dL\nTotal WBC 4159 /cumm\nPlatelets 107474 /cumm\n\nCreatinine 0.85 mg/dL\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_2913.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "fa416c6fd3c19bda4b9f492c9e6d9725b16fa23c804679d820db191e6c3d2eea",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "MBBS, MS\n\np. sinha\ning Home\n\nDr.\n\ngnree sai Nurs!\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_03.pdf",
+    "content_type": "application/pdf",
+    "sha256": "cf9cb0f104c319e0b93044eb16f331a2c55a0b9fccdd67cb773c4d02d88493f2",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Shree Sai Nursing Home\nDISCHARGE SUMMARY\n\nName: Arvind Chauhan\n\nAge: 63 years\n\nSex: M\n\nIP No: IP590033\n\nDate of admission: 2026-10-22\n\nDate of discharge: 2026-10-28\n\nDiagnosis: Fracture of radius ($52.5)\nProcedure: Open reduction internal fixation\nTreating doctor: Dr. K. Raman\n\nCourse in hospital:\n\nPatient presented with symptoms of fracture of radius.\nOpen reduction internal fixation done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n\nHistory: road traffic accident on the day of admission (MLC No. recorded).\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_8265.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "6ecd3c1e99a86e913c9b7076e71148854ce00624679bf9b42b56d990cad3a49f",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "———————————————————__—\n\nSTARR HEALTH INSURANCE\n\nMember:\nPolicy No:\nPlan:\nDOB:\n\nSum insured:\n\nArvind Chauhan\n\nSTH2400555\n\nStarr Senior Care\n1963-01-08\n\nRs 500,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_05.pdf",
+    "content_type": "application/pdf",
+    "sha256": "c86bd80dab0ba889ce5c78c7b73d4c827b733a237e8ae298ff37b78d103d646a",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Shree Sai Nursing Home\nNagpur | GSTIN 27AAACS1411Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: SHR/2026/73141\n\nBill Date: 2026-10-28\n\nPatient: Arvind Chauhan\n\nAge / Sex: 63/M\n\nPolicy No: STH2400555\n\nAdmitted: 2026-10-22\n\nDischarged: 2026-10-28\n\nRoom: Single room @ Rs 3,500/day x 6\n\nParticulars Amount (Rs)\nRoom rent 21,000.00\nNursing charges 4,800.00\nDoctor visit charges 7,200.00\nSurgeon fees 25,000.00\nAnaesthetist fees 9,000.00\nOT charges 18,000.00\nImplants 28,000.00\nPharmacy 6,600.00\nDiagnostics 4,100.00\nConsumables 1,400.00\nAttendant charges 600.00\nTOTAL 125,700.00\n\nAuthorised signatory\n\nG Patil\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM010",
+  "policy_number": "STH2402960",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 44145,
+   "fields": {
+    "patient_name": "Anita Das",
+    "admission_date": "2026-10-14",
+    "discharge_date": "2026-10-18",
+    "diagnosis": "Typhoid fever",
+    "total_billed": 68100
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2402960",
+   "plan": "FAMILY",
+   "memberName": "Anita Das",
+   "age": 39,
+   "gender": "F",
+   "dateOfBirth": "1987-01-14",
+   "sumInsured": 300000,
+   "firstPolicyStartDate": "2026-08-02",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "IMG_3977.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "2fdde54b19cbabc41f91ad2d656bd952ecc211e723b31c988bca040caff69802",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Shree Sai Nursing Home\n\nDISCHARGE SUMMARY\n\nName: : Anita Das\n\nAge: 39 years\n\nSex: F\n\nIP No: 1P676814\n\nDate of admission: 2026-10-14\n\nDate of discharge: 2026-10-18\nDiagnosis: Typhoid fever (A01.0)\nProcedure: Medical Management\nTreating doctor: Dr. P. Sinha\n\nCourse in hospitat: .\n\nPatient presented with symptoms of typhoid fever,\nMedical Management done. Recovery uneventful,\nDischarged in stable condition. Review after 7 days.\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_8420.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "4a9b717483c6163f5dad18a99f116bec010f8409001263ff50d88c0adb1719e3",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. K. Raman MBBS, MS _—\n\nShree Sai Nursing Home\n\nName: Anita Das\nDate: 2026-10-18\n\nkx Tab Lbuprofen 400 COS\n\nRx Moxifloxacin eye drope 4 times x 2 i\nRe Cap Amoxiclav 625 1-0-1 x Sd\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_9203.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "19ee037be0cdd5622b40af781f3510dca5569fa2507d0d525473ac032868e5df",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Member: |\n\nPolicy No:\n\nPlan:\nDOB:\n\nSum insured:\n\nAnita Das\nSTH2402969\n\nStarr Family Floater\n1987-01-34\n\nRs 300,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "97472a8f81d6407fd21d8ebb4a516554e48569244f9526bc828c469d47c749fa",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Shree Sai Nursing Home\nNagpur | GSTIN 27AAACS6338Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: SHR/2026/11443\n\nBill Date: 2026-10-18\n\nPatient: Anita Das\n\nAge / Sex: 39/F\n\nPolicy No: STH2402960\n\nAdmitted: 2026-10-14\n\nDischarged: 2026-10-18\n\nRoom: Single room @ Rs 10,800/day x 4\n\nParticulars Amount (Rs)\nRoom rent 43,200.00\nNursing charges 3,200.00\nDoctor visit charges 4,800.00\nPharmacy 7,000.00\nDiagnostics 4,600.00\nConsumables 4,100.00\nDiet charges for attendant 400.00\nToiletries 400.00\nTelephone charges 400.00\nTOTAL 68,100.00\n\nAuthorised. signatory\n\n¢. Patil\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM011",
+  "policy_number": "STH2401776",
+  "expected": {
+   "decision": "approve",
+   "payable_amount": 114500,
+   "fields": {
+    "patient_name": "Shobha Kulkarni",
+    "admission_date": "2026-10-25",
+    "discharge_date": "2026-10-28",
+    "diagnosis": "Acute appendicitis",
+    "total_billed": 114750
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2401776",
+   "plan": "SMART",
+   "memberName": "Shobha Kulkarni",
+   "age": 58,
+   "gender": "F",
+   "dateOfBirth": "1968-04-12",
+   "sumInsured": 1000000,
+   "firstPolicyStartDate": "2022-11-27",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "IMG_8387.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "db13d8fa49546a15fcee56c67a4518e2eeebfb9716e194a6eb8708294d90f9a7",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. P. Sinha mess, MS\n\nSunrise Multispeciatity Hospital\n\nName: $' hobha Kulkarni\nDate: 2026-10-28\nS50 1-1-7 x 5d\n\nRx Tab Paracetamol 6\nRx Moxifloxacin eye drops 1€\nRx Tab [buprofen yoo SOS\n\nimec x 2 wk -\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_02.pdf",
+    "content_type": "application/pdf",
+    "sha256": "531e1cbd36f3f61f9b4c6fa571c1ce4dcd20ad2884c179a3c59b711faab1cf2d",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\nDISCHARGE SUMMARY\n\nName: Shobha Kulkarni\nAge: 58 years\n\nSex: F\n\nIP No: IP684332\n\nDate of admission: 2026-10-25\nDate of discharge: 2026-10-28\n\nDiagnosis: Acute appendicitis (K35.8)\nProcedure: Laparoscopic appendectomy\nTreating doctor: Dr. A. Mehta\n\nCourse in hospital:\n\nPatient presented with symptoms of acute appendicitis.\nLaparoscopic appendectomy done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_03.pdf",
+    "content_type": "application/pdf",
+    "sha256": "c70c6c4db8a5e01b71aa7318425c2b80de6fea7b157667101362213df6cb5dc2",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Precision Diagnostics Lab\n\nPatient: Shobha Kulkarni Collected: 2026-10-25\n\nHaemoglobin 11.3 g/dL\nTotal WBC 5253 /cumm\nPlatelets 167982 /cumm\n\nCreatinine 0.62 mg/dL\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "f47867629adefe803390ebe15e29bcc2cc68a5e28fc8a9f1760efb1bede1c488",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\nPune | GSTIN 27AAACS3659Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: SUN/2026/81511\n\nBill Date: 2026-10-28\n\nPatient: Shobha Kulkarni\n\nAge / Sex: 58 /F\n\nPolicy No: STH2401776\n\nAdmitted: 2026-10-25\n\nDischarged: 2026-10-28\n\nRoom: Single room @ Rs 10,000/day x 3\n\nParticulars Amount (Rs)\nRoom rent 30,000.00\nNursing charges 2,400.00\nDoctor visit charges 3,600.00\nSurgeon fees 45,000.00\nAnaesthetist fees 6,000.00\nOT charges 12,000.00\nPharmacy 6,100.00\nDiagnostics 6,900.00\nConsumables 2,500.00\nTelephone charges 250.00\nTOTAL 114,750.00\n\nAuthorised signatory\n\n¢. Patil\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_2051.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "b33935e1439ccabb87dc3f57fd66ee09fde56e09d0896fc55749cc7bf44ab529",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember:\nPolicy No:\nPlan:\n\nDOB:\n\nSum insured:\n\nShobha Kulkarni\nSTH2401776\n\nStarr Smart Health\n1968-04-12\n\nRs 1,000,000\n\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM012",
+  "policy_number": "STH2401961",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 40000,
+   "fields": {
+    "patient_name": "Prakash Bhatt",
+    "admission_date": "2026-10-08",
+    "discharge_date": "2026-10-09",
+    "diagnosis": "Cataract",
+    "total_billed": 107800
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2401961",
+   "plan": "SMART",
+   "memberName": "Prakash Bhatt",
+   "age": 46,
+   "gender": "M",
+   "dateOfBirth": "1980-02-03",
+   "sumInsured": 300000,
+   "firstPolicyStartDate": "2022-02-14",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "bc012c2a6f2813b1af0e604cc63c36f49279e3cf7c1e4083b058afda6ddd1f45",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Precision Diagnostics Lab\n\nPatient: Prakash Bhatt Collected: 2026-10-08\n\nHaemoglobin 10.2 g/dL\nTotal WBC 10576 /cumm\nPlatelets 83822 /cumm\n\nCreatinine 1.23 mg/dL\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_9023.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "203f744cc8395854a3aefbc9708ee2db40ba646bb445e03974f444deead8e447",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr, K. Raman MBBS, MS\n\nLotus Eye Centre\n\nName: Prakash Bhatt\nDate: 2026-10-07\n\nRx Tob Pantoprozole 40 4-0-0 x?d\n\nAmaxiclav 625 1-0-1X% 5d\n\nRx Cop\nRx Tab Tbuprofen goo SOS\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_4314.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "3cf536ef500f0b1862280f2dbf96f26a99cd264b4ed8e3efa7c5038ea5104a9f",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Lotus Eye centre\n\nDISCHARGE SUMMARY\n\nName: Prakash Bhatt\nAge: A6 years\n\nSex: M\n\nIP No: 1P749378\n\n‘Date of admission: 2026-10-08\n\nDate of discharge: 2026-10-09\n\nDiagnosis: Cataract (H25.9)\nProcedure: Phacoemulsification with 1OL\nTreating doctor: Dr. S. Kapoor\n\nCourse in hospital:\n\nPatient presented with symptoms of cataract.\nPhacoemulsification with OL done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_2842.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "8bb80f485e228c19e0aad745ac7f188f58373342d0e580c2310feba939ea4299",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "a\nSTARR HEALTH INSURANCE\n\nMember: Prakash Bhatt\nPolicy No: STH2401961\n\nPlan: Starr Smart Health\n\nDOB: 1980-02-03\n\nSum insured: Rs 300,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_05.pdf",
+    "content_type": "application/pdf",
+    "sha256": "733f59a705d94d2d34e7d9fd53d2598bae6a6130f0dd70f2ad2041476f8438f6",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Lotus Eye Centre\n\nJaipur | GSTIN 27AAACS1631Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: LOT/2026/64402\n\nBill Date: 2026-10-09\n\nPatient: Prakash Bhatt\n\nAge / Sex: 46/M\n\nPolicy No: STH2401961\n\nAdmitted: 2026-10-08\n\nDischarged: 2026-10-09\n\nRoom: Single room @ Rs 3,000/day x 1\n\nParticulars Amount (Rs)\nRoom rent 3,000.00\nNursing charges 800.00\nDoctor visit charges 1,200.00\nSurgeon fees 35,000.00\nAnaesthetist fees 9,000.00\nOT charges 12,000.00\nImplants 32,000.00\nPharmacy 7,700.00\nDiagnostics 1,600.00\nConsumables 4,300.00\nAdmission kit 1,200.00\nTOTAL 107,800.00\n\nAuthorised signatory\n\n¢. Patil\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM013",
+  "policy_number": "STH2401702",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 24000,
+   "fields": {
+    "patient_name": "Naveen Joshi",
+    "admission_date": "2026-11-15",
+    "discharge_date": "2026-11-16",
+    "diagnosis": "Cataract",
+    "total_billed": 84500
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2401702",
+   "plan": "SENIOR",
+   "memberName": "Naveen Joshi",
+   "age": 75,
+   "gender": "M",
+   "dateOfBirth": "1951-02-22",
+   "sumInsured": 300000,
+   "firstPolicyStartDate": "2024-05-18",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "ae4279861b8deeaabb968b08400e89e527fe50301d761b4cb58b77aec1bafe01",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Precision Diagnostics Lab\n\nPatient: Naveen Joshi Collected: 2026-11-15\n\nHaemoglobin 11.1. g/dt\nTotal WBC 4138 /cumm\nPlatelets 107926 /cumm\n\nCreatinine 0.68 mg/dL\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_9797.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "1643468a5b4bee11bb529d43f364af954c64e5c6dccc260c70c9128a7f248b60",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember:\nPolicy No:\nPlan:\nDOB:\n\nSum insured:\n\nNaveen Joshi\nSTH2401702\nStarr Senior Care\n1951-02-22\n\nRs 300,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_3673.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "b38114986b76504fcb23f7d8ee6bd50d2bbcc0af24841019757567651ba80425",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dra. Mehta MBBS, MS\n\nLotus Eye Centre\n\nName: Naveen Joshi\nDate: 2026-14. 16\n\nRx Sup lLactuloce 15y,/ HS\nRx Tab Paracetamol 650 1-1-1 x Sd\n\nRx Moxifloxacin eye drope 4 timec x 2 wk\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "f5e3478ef5faf7814abd25aec15af9b6c081f3118ed14dedbc38b98740b95ebb",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Lotus Eye Centre\nDISCHARGE SUMMARY\n\nName: Naveen Joshi\n\nAge: 75 years\n\nSex: M\n\nIP No: 1P612049\n\nDate of admission: 2026-11-15\n\nDate of discharge: 2026-11-16\n\nDiagnosis: Cataract (H25.9)\nProcedure: Phacoemulsification with IOL\nTreating doctor: Dr. S. Kapoor\n\nCourse in hospital:\n\nPatient presented with symptoms of cataract.\nPhacoemulsification with IOL done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_05.pdf",
+    "content_type": "application/pdf",
+    "sha256": "e5112cf424731b58e4137ae5ae7c9b9e614529b3653afee08047ea1cd3eb68bf",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Lotus Eye Centre\n\nJaipur | GSTIN 27AAACS3998Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: LOT/2026/62115\n\nBill Date: 2026-11-16\n\nPatient: Naveen Joshi\n\nAge / Sex: 75/M\n\nPolicy No: STH2401702\n\nAdmitted: 2026-11-15\n\nDischarged: 2026-11-16\n\nRoom: Single room @ Rs 4,500/day x1\n\nParticulars Amount (Rs)\nRoom rent 4,500.00\nNursing charges 800.00\nDoctor visit charges 1,200.00\nSurgeon fees 25,000.00 .\nAnaesthetist fees 9,000.00\nOT charges 12,000.00\nImplants 15,000.00\nPharmacy 5,700.00\nDiagnostics 7,700.00\nConsumables 3,000.00\nDiet charges for attendant 600.00\nTOTAL 84,500.00\n\nAuthorised signatory\n\n& Patil\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM014",
+  "policy_number": "STH2400962",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 56080,
+   "fields": {
+    "patient_name": "Geeta Saxena",
+    "admission_date": "2026-11-21",
+    "discharge_date": "2026-11-27",
+    "diagnosis": "Pneumonia",
+    "total_billed": 70500
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2400962",
+   "plan": "SENIOR",
+   "memberName": "Geeta Saxena",
+   "age": 71,
+   "gender": "F",
+   "dateOfBirth": "1955-01-08",
+   "sumInsured": 1000000,
+   "firstPolicyStartDate": "2023-12-05",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "IMG_5240.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "3cd8b2eff5f26ef4ac6a8ea2041dbfdaee8731b60f0cb698dce38cb5d49ea931",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. A. Mehta MBBS, MS\n\nSunrise Multispeciality Hospital\n\nName: Geeta Saxena\nDate: 2026-11-27\nRx Cap Amoxiclav 625 1-0-4 x 5d\nkx Tab Pantopracole 40 1-0-0 x #d\nRx Moxifloxacin eye drops ¥ times x 2 wk\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_5907.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "10de35ec9d62e7b728790b45e37acc6d1d4ad1be518c4544bf8d5bce9c1a7544",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember: Geeta Saxena\n\nPolicy No: STH2400962\n\nPlan: Starr Senior Care\nDOB: 1955-01-08\n\nSum insured: Rs 1,000,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_03.pdf",
+    "content_type": "application/pdf",
+    "sha256": "d5f4a6f637c322210d244aed51897fdc3bc9c0d66c3d2b06b8da35602c33cfe5",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\nDISCHARGE SUMMARY\n\nName: Geeta Saxena\n\nAge: 71 years\n\nSex: F\n\nIP No: 1P318976\n\nDate of admission: 2026-11-21\n\nDate of discharge: 2026-11-27\nDiagnosis: Pneumonia (j18.9)\nProcedure: Medical management\nTreating doctor: Dr. A. Mehta\n\nCourse in hospital:\n\nPatient presented with symptoms of pneumonia.\nMedical management done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "237df180e73fa943b9363116283aeeb314af24fee14ac2bb529788c31f833bca",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\n\nPune | GSTIN 27AAACS7418Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: SUN/2026/64153\n\nBill Date: 2026-11-27\n\nPatient: Geeta Saxena\n\nAge / Sex: 71/-F\n\nPolicy No: STH2400962\n\nAdmitted: 2026-11-21\n\nDischarged: 2026-11-27\n\nRoom: ICU @ Rs 7,000/day x 6\n\nParticulars Amount (Rs)\nRoom rent 42,000.00\nNursing charges 4,800.00\nDoctor visit charges 7,200.00\nPharmacy 6,700.00\nDiagnostics 6,000,006\nConsumables 3,400.00\nToiletries 400.00\nTOTAL 70,500.00\n\nAuthorised signatory\n\n¢ Pat il\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM015",
+  "policy_number": "STH2400518",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 59845,
+   "fields": {
+    "patient_name": "Kavita Saxena",
+    "admission_date": "2026-11-24",
+    "discharge_date": "2026-11-28",
+    "diagnosis": "Dengue fever",
+    "total_billed": 97000
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2400518",
+   "plan": "SMART",
+   "memberName": "Kavita Saxena",
+   "age": 41,
+   "gender": "F",
+   "dateOfBirth": "1985-05-25",
+   "sumInsured": 1000000,
+   "firstPolicyStartDate": "2023-01-24",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "IMG_5074.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "0c1f42d29a00784be592ad841f9ae02215d99e6e27d9b073bfadff0b766bdb86",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. A. Mehta MBBS, MS\n\nCity Care Hospital\n\nName: Kavita. Saxena\n\nDate: 2026-11-29\n\nRx Syp Lactuloce 15m! HS\nRx Tab Pawtoprazcle 40 1-0-0 x Pd\n\nRx Moxifloxacin eye drops 4 times x 2 wk\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_02.pdf",
+    "content_type": "application/pdf",
+    "sha256": "872cc9e27714218783d557a36f2636452a1c14caafb95b7e96b5c381cfc60b3c",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "City Care Hospital\n\nLucknow | GSTIN 27AAACS4188Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: CIT/2026/31605\n\nBill Date: 2026-11-28\n\nPatient: Kavita Saxena\n\nAge / Sex: 41/F\n\nPolicy No: STH2400518\n\nAdmitted: 2026-11-24\n\nDischarged: 2026-11-28\n\nRoom: Single room @ Rs 18,000/day x 4\n\nParticulars Amount (Rs)\nRoom rent 72,000.00\nNursing charges 3,200.00\nDoctor visit charges 4,800.00\nPharmacy 8,900.00\nDiagnostics 4,000.00\nConsumables 2,500.00\nDocumentation charges 1,200.00\nAttendant charges 400.00\nTOTAL 97,000.00\n\nAuthorised signatory\n\nG Pat il\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_6663.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "764a2cf6a27adc86bb7952bb7eeef99ade809cfc894dbed455bcea030450d6cc",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "a\nSTARR HEALTH INSURANCE\n\n_ Member: Kavita Saxena\nPolicy No: STH2400518\nPlan: Starr Smart Health\n\nDOB: 1985-05-25\n\nSum insured: Rs 1,000,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "afa4b350f74015eb09da039ec55bf62484cd63a3cc9b931e2ab38fc803f34a75",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Precision Diagnostics Lab\n\nPatient: Kavita Saxena Collected: 2026-11-24\n\nHaemoglobin 12.4 g/dL\nTotal WBC 13255 /cumm\nPlatelets 163029 /cumm\n\nCreatinine 1.15 mg/dl\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_7050.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "221eec4718ec2462f425529a42e42d5e5c1ab8adf9dcd6fa43b85134117b7deb",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "City Care Hospital\n\nDISCHARGE SUMMARY\n\nName: Kavita Saxena\n\nAge: 41 years\n\nSex: F :\n\nIP No: 1P948246\n\nDate of admission: 2026-11-24\n\nDate of discharge: 2026-11-28\nDiagnosis: Dengue fever (A90)\nProcedure: Medical management\nTreating doctor: Dr. S. Kapoor\n\nCourse in hospital:\n\nPatient presented with symptoms of dengue fever.\nMedical management done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM016",
+  "policy_number": "STH2402368",
+  "expected": {
+   "decision": "query",
+   "payable_amount": 40000,
+   "fields": {
+    "patient_name": "Anita Bhatt",
+    "admission_date": "2026-10-16",
+    "discharge_date": "2026-10-17",
+    "diagnosis": "Cataract",
+    "total_billed": 139250
+   },
+   "fraud_flags": [
+    "impossible_dates"
+   ]
+  },
+  "policy": {
+   "policyNumber": "STH2402368",
+   "plan": "SMART",
+   "memberName": "Anita Bhatt",
+   "age": 59,
+   "gender": "F",
+   "dateOfBirth": "1967-10-08",
+   "sumInsured": 1000000,
+   "firstPolicyStartDate": "2024-10-16",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "1a539dcca255a9090e4be5f085868f6b81707da91aeca4eb3684f6ed4aca3658",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Lotus Eye Centre\nDISCHARGE SUMMARY\n\nName: Anita Bhatt\n\nAge: 59 years\n\nSex: F\n\nIP No: 1P448185\n\nDate of admission: 2026-10-16\n\nDate of discharge: 2026-10-14\n\nDiagnosis: Cataract (H25.9)\nProcedure: Phacoemulsification with |OL\nTreating doctor: Dr. S. Kapoor\n\nCourse in hospital:\n\nPatient presented with symptoms of cataract.\nPhacoemulsification with IOL done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_02.pdf",
+    "content_type": "application/pdf",
+    "sha256": "4046c50497bad07c600801767367a39bfb96546c7ca00d803d472ab6c14b4d21",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Lotus Eye Centre\nJaipur | GSTIN 27AAACS6491Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: LOT/2026/94934\n\nBill Date: 2026-10-14\n\nPatient: Anita Bhatt\n\nAge / Sex: 59 /F\n\nPolicy No: STH2402368\n\nAdmitted: 2026-10-16\n\nDischarged: 2026-10-14\n\nRoom: Single room @ Rs 18,000/day x 1\n\nParticulars Amount (Rs)\nRoom rent 18,000.00\nNursing charges 800.00\nDoctor visit charges 1,200.00\nSurgeon fees 45,000.00\nAnaesthetist fees 9,000.00\nOT charges 12,000.00\nImplants 32,000.00\nPharmacy 11,300.00\nDiagnostics 5,300.00\nConsumables 4,400.00\nTelephone charges 250.00\nTOTAL 139,250.00\n\nAuthorised signatory\n\n¢. Patil\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_8833.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "e7ea3fc15f83b67691c35255ab2e6612aaa8f2423483ce561e9985b50e7bb2bb",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dra, Mehta MBBs, Ms\n\nLotus Eye Centre\n\nName: Anita Bhatt\nDate: 2026-709.94\n\nRx Tab Paracetamel 659 1-1-1 x Sq\nkx Sup lactuloce 15m HS\nRx Tab Lhuprofer 100 & OS\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_1269.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "a3d78b241a7d48dcb42978946e1bd018c1664f374f6e73224b6e044b2c299272",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "—eEE——————\n\nSTARR HEALTH INSURANCE\n\nMember: Anita Bhatt\nPolicy No: STH2402368\nPlan: Starr Smart Health\n\nDOB: 1967-10-08\n\nSum insured: Rs 1,000,000\n\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM017",
+  "policy_number": "STH2402775",
+  "expected": {
+   "decision": "approve",
+   "payable_amount": 131400,
+   "fields": {
+    "patient_name": "Prakash Saxena",
+    "admission_date": "2026-10-31",
+    "discharge_date": "2026-11-03",
+    "diagnosis": "Fracture of radius",
+    "total_billed": 133450
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2402775",
+   "plan": "SMART",
+   "memberName": "Prakash Saxena",
+   "age": 58,
+   "gender": "M",
+   "dateOfBirth": "1968-08-22",
+   "sumInsured": 500000,
+   "firstPolicyStartDate": "2024-05-17",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "2e7034da76e8a3a0f6a8967a34292a8bd798d9c5a59ee7a39f5cbd731055136f",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\n\nPune | GSTIN 27AAACS2745Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No; SUN/2026/50119\n\nBill Date: 2026-11-03\n\nPatient: Prakash Saxena\n\nAge / Sex: 58/M\n\nPolicy No: STH2402775\n\nAdmitted: 2026-10-31\n\nDischarged: 2026-11-03\n\nRoom: Single room @ Rs 3,500/day x 3\n\nParticulars Amount (Rs)\nRoom rent 10,500.00\nNursing charges 2,400.00\nDoctor visit charges 3,600.00\nSurgeon fees 45,000.00\nAnaesthetist fees 9,000.00\nOT charges 18,000.00\nimplants 28,000.00\nPharmacy 5,300.00\nDiagnostics 7,700.00\nConsumables 1,900.00\nDocumentation charges 1,200.00\nAdmission kit 250.00\nCosmetic charges 600.00\nTOTAL 133,450.00\n\nAuthorised signatory\n\n¢. Patil\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_5058.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "314daa39cab291097cfe1126c73b26db654757a190f949863cfa069923cc2a76",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember:\nPolicy No:\nPlan:\nDOB:\n\nSum insured:\n\nPrakash Saxena\n$TH2402775\nStarr Smart Health\n1968-08-22\n\nRs 500,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_3882.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "e5c89c998feb40c9b23e88a55bea1925917861339b8c68125ab7b67943e76319",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "pr. K. Raman MBBS, MS\n\nSunrise Multispeciality Hospital\n\nName: Prakash Saxena\nDate: 2026-11-03\n\nPx Moxifloxacin eye drops 4 times x2wk\n\nRe Syp lactulose 7 Sml HS\naol 650 4-4-1 x 5d\n\nRx Tab Paracet\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_6735.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "d84592fc1d1ce4a3ee0b89b25fba51ba5a237f9025f5f3bba758f06535a9c693",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\n\nDISCHARGE SUMMARY\n\nName: Prakash Saxena\n\nAge: 58 years.\n\nSex: M\n\nIP No: 1p369445\n\nDate of admission: 2026-10-31\n\nDate of discharge: 2026-11-03\n\nDiagnosis: Fracture of radius ($52.5)\nProcedure: Open reduction internal fixation\nTreating doctor: Dr. K. Raman\n\nCourse in hospital:\n\nPatient presented with symptoms of fracture of radius.\nOpen reduction internal fixation done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n\nHistory: road traffic accident on the day of admission (MLC No, recorded).\n\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM018",
+  "policy_number": "STH2400814",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 24000,
+   "fields": {
+    "patient_name": "Lalitha Joshi",
+    "admission_date": "2026-11-19",
+    "discharge_date": "2026-11-20",
+    "diagnosis": "Cataract",
+    "total_billed": 110300
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2400814",
+   "plan": "SENIOR",
+   "memberName": "Lalitha Joshi",
+   "age": 68,
+   "gender": "F",
+   "dateOfBirth": "1958-05-13",
+   "sumInsured": 1000000,
+   "firstPolicyStartDate": "2023-04-29",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "scan_01.pdf",
+    "content_type": "application/pdf",
+    "sha256": "3a2225a6534049ffb5864e0870bc43e6b9d542980042be26adf59ec2a1edaf37",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Lotus Eye Centre\nJaipur | GSTIN 27AAACS2404Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: LOT/2026/21853\n\nBill Date: 2026-11-20\n\nPatient: Lalitha Joshi\n\nAge / Sex: 68/F\n\nPolicy No: STH2400814\n\nAdmitted: 2026-11-19\n\nDischarged: 2026-11-20\n\nRoom: Single room @ Rs 3,500/day x 1\n\nParticulars Amount (Rs)\nRoom rent 3,500.00\nNursing charges 800.00\nDoctor visit charges 1,200.00\nSurgeon fees 35,000.00\nAnaesthetist fees 6,000.00\nOT charges 18,000.00\nImplants 32,000.00\nPharmacy 6,400.00\nDiagnostics : 4,300.00\nConsumables 2,700.00\nDiet charges for attendant : 400.00\nTOTAL 110,300.00\n\nAuthorised signatory\n\n¢ Patil\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_1748.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "abc103e71c8b2347a2b86a2ef917ddfb0fbfc07c895bd1fd4eb2655bbd75e79e",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. A. Mehta MBBS, MS\n\nLotus Eye Centre\n\nName: lalitha Joshi\nDate: 2026-11-29\n\nRx Cap Amoxiclav 625 4-0-1x 5d\n\nPx Tab Ibuprofen 400 SOS\nRx Syp Lactulose 415ml HS\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_8523.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "1a3497365dc3b82398513c3b5ac648f25e4589f85382cddd23d4504b625414de",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember:\nPolicy No:\nPlan:\nDOB:\n\nsum insured:\n\nLalitha Joshi\nSTH2400814\nStarr Senior Care\n\n1958-05-13\n\n“Rs 1,000,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "42efa8b1f98e5bdecbe22db0eaafe6492cc5ad5fec4b9341d16f17b416749d98",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Lotus Eye Centre\nDISCHARGE SUMMARY\n\nName: Lalitha Joshi\n\nAge: 68 years\n\nSex: F\n\nIP No: 1P610690\n\nDate of admission: 2026-11-19\n\nDate of discharge: 2026-11-20\n\nDiagnosis: Cataract (H25.9)\nProcedure: Phacoemulsification with [OL\nTreating doctor: Dr. K. Raman\n\nCourse in hospital:\n\nPatient presented with symptoms of cataract.\nPhacoemulsification with IOL done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM019",
+  "policy_number": "STH2401591",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 33522,
+   "fields": {
+    "patient_name": "Anita Joshi",
+    "admission_date": "2026-11-15",
+    "discharge_date": "2026-11-17",
+    "diagnosis": "Pneumonia",
+    "total_billed": 45150
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2401591",
+   "plan": "FAMILY",
+   "memberName": "Anita Joshi",
+   "age": 50,
+   "gender": "F",
+   "dateOfBirth": "1976-11-08",
+   "sumInsured": 1000000,
+   "firstPolicyStartDate": "2022-05-15",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "IMG_4928.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "e8a9512f0d318c7339ab0554b99e9b8d5e01667fda50797b4fdc94ea719218c6",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Dr. K. Raman MBBS, MS\n\nSunrise Multispeciality Hospital\n\nName: Anita Joshi\nDate: 2026-11-12\n\nRx Tab Pantoprazole 40 1-0-0 x ?d\n\nRx Tab Ibuprofen 400 SOS\nRx Cap Amoxiclav 625 1-0-1 x Sd\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_8427.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "8a90b28843f841df8cc41c0bef16e8b322b64df18a656af2e021be593ec2f7c8",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember:\nPolicy No:\nPlan:\n\nDOB:\n\nSum insured:\n\nAnita Joshi\nSTH2401591\n\nStarr Family Floater\n1976-11-08\n\nRs 1,000,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_03.pdf",
+    "content_type": "application/pdf",
+    "sha256": "0d6a427f4ab465c2710edd7476b3f9a8678bed3365615927a9ee0a4154949c52",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\n\nPune | GSTIN 27AAACS1001Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: SUN/2026/96594\n\nBill Date: 2026-11-17\n\nPatient: Anita Joshi\n\nAge / Sex: 50/F\n\nPolicy No: STH2401591\n\nAdmitted: 2026-11-15\n\nDischarged: 2026-11-17\n\nRoom: Single room @ Rs 10,800/day x 2\n\nParticulars Amount (Rs)\nRoom rent 21,600.00\nNursing charges 1,600.00\nDoctor visit charges 2,400.00\nPharmacy 8,400.00\nDiagnostics 6,800.00\nConsumables 4,100.00\nDocumentation charges 250.00\nTOTAL 45,150.00\n\nAuthorised signatory\n\nq: Patil\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "abe0154cf6b5b24b7a37138f0849a6bb35b4fe2880ea6295cd1e8036366cd828",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\n\nPune | GSTIN 27AAACS1001Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: SUN/2026/96594\n\nBill Date: 2026-11-17\n\nPatient: Anita Joshi\n\nAge / Sex: 50/F\n\nPolicy No: STH2401591\n\nAdmitted: 2026-11-15\n\nDischarged: 2026-11-17\n\nRoom: Single room @ Rs 10,800/day x 2\n\nParticulars Amount (Rs)\nRoom rent 21,600.00\nNursing charges 1,600.00\nDoctor visit charges 2,400.00\nPharmacy 8,400.00\nDiagnostics 6,800.00\nConsumables 4,100.00\nDocumentation charges 250.00\nTOTAL 45,150.00\n\nAuthorised signatory\n\nq: Patil\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_05.pdf",
+    "content_type": "application/pdf",
+    "sha256": "caa629dea374da391b34b5e29823377c0e195bb8e23d92e91d90a89727649290",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Precision Diagnostics Lab\n\nPatient: Anita Joshi Collected: 2026-11-15\n\nHaemoglobin 10.9 g/dL\nTotal WBC 9458 /cumm\nPlatelets 246081 /cumm\n\nCreatinine 1.39 mg/dL\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_5247.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "e43df14da06de5e0c83de53a76d1c1e7a3a390ff69d1ac66f4d6d4b4c023cf8a",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Sunrise Multispeciality Hospital\n\nDISCHARGE SUMMARY\n\nName: Anita Joshi\n\nAge: 50 years\n\nSex: | F\n\nIP No: 1P163144\n\nDate of admission: 2026-11-15\n\nDate of discharge: 2026-11-17\nDiagnosis: Pneumonia (j18.3)\nProcedure: Medical management\nTreating doctor: Dr. K. Raman\n\nCourse in hospital:\n\nPatient presented with symptoms of pneumonia.\nMedical management done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "claim_id": "CLM020",
+  "policy_number": "STH2401443",
+  "expected": {
+   "decision": "partial",
+   "payable_amount": 35000,
+   "fields": {
+    "patient_name": "Naveen Das",
+    "admission_date": "2026-11-02",
+    "discharge_date": "2026-11-03",
+    "diagnosis": "Cataract",
+    "total_billed": 97000
+   },
+   "fraud_flags": []
+  },
+  "policy": {
+   "policyNumber": "STH2401443",
+   "plan": "FAMILY",
+   "memberName": "Naveen Das",
+   "age": 60,
+   "gender": "M",
+   "dateOfBirth": "1966-05-17",
+   "sumInsured": 300000,
+   "firstPolicyStartDate": "2023-07-07",
+   "source": "core"
+  },
+  "documents": [
+   {
+    "file_name": "IMG_5516.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "6134fe4072b6b034fa57b9e5de59869f57c5c6880ec849806f3a0d77979f7a37",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\n\nName: Naveen Das\n\nDate: 2026-11-93\nParacetamol 650 1-1-7 * Sd\n\nRx Tob\ng-1* 5d\n\nmoxiclav 625 4-\ncin eye drops qt\n\nRx Cap A\nRx Moxifloxa\n\nrmes KZ wk\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_02.pdf",
+    "content_type": "application/pdf",
+    "sha256": "ac59f93b3596e79c0dc1bba3f06e070edbda193d03b07fa7b6c5dceea60cae1d",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Precision Diagnostics Lab\n\nPatient: Naveen Das _ Collected: 2026-11-02\n\nHaemoglobin 10.2 g/dL\nTotal WBC 11537 /cumm\nPlatelets 163687 /cumm\n\nCreatinine 0.64 mg/dL\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "IMG_3523.jpg",
+    "content_type": "image/jpeg",
+    "sha256": "50a88bcfaaddfe9408ca5770259c247bc624ca9b802c07e85b2f6e19df1a495a",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "STARR HEALTH INSURANCE\n\nMember: Naveen Das\n\nPolicy No: STH2401443\n\nPlan: Starr Family Floater\n\nDOB: 1966-05-17\n\nSum insured: Rs 300,000\n\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_04.pdf",
+    "content_type": "application/pdf",
+    "sha256": "7976e4a9292181413e4a1a8015e6a254b305ee813576e89df276ca7acdee7504",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\nDISCHARGE SUMMARY\n\nName: Naveen Das\nAge: 60 years\nSex: M\n\nIP No: 1P797103\n\nDate of admission: 2026-11-02\nDate of discharge: 2026-11-03\n\nDiagnosis: Cataract (H25.9)\nProcedure: Phacoemulsification with IOL\nTreating doctor: Dr. A. Mehta\n\nCourse in hospital:\n\nPatient presented with symptoms of cataract.\nPhacoemulsification with 1OL done. Recovery uneventful.\nDischarged in stable condition. Review after 7 days.\n",
+      "confidence": 82
+     }
+    ]
+   },
+   {
+    "file_name": "scan_05.pdf",
+    "content_type": "application/pdf",
+    "sha256": "c2f171891fed535cc944dc8a4eaae2971838debceaebb08da0fccab5768d6779",
+    "pages": [
+     {
+      "page_number": 1,
+      "text": "Apollo Lite Clinic\n\nChennai | GSTIN 27AAACS7938Q1Z5\n\nFINAL BILL / INVOICE\n\nBill No: APO/2026/15831\n\nBill Date: 2026-11-03\n\nPatient: Naveen Das\n\nAge / Sex: 60/M\n\nPolicy No: STH2401443\n\nAdmitted: 2026-11-02\n\nDischarged: 2026-11-03\n\nRoom: Single room @ Rs 6,000/day x 1\n\nParticulars Amount (Rs)\nRoom rent 6,000.00\nNursing charges 800.00\nDoctor visit charges 1,200.00\nSurgeon fees 35,000.00\nAnaesthetist fees 6,000.00\nOT charges 12,000.00\nImplants 25,000.00\nPharmacy 5,900.00\nDiagnostics 2,200.00\nConsumables 2,500.00\nToiletries 400.00\nTOTAL 97,000.00\n\nAuthorised signatory\n\nS: Patil\n",
+      "confidence": 82
+     }
+    ]
+   }
+  ]
+ }
+]

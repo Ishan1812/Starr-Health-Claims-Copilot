@@ -1,0 +1,118 @@
+{
+  "claims": [
+    {
+      "claim_id": "DEMO-ROOM-RENT",
+      "policy_number": "DEMO0001",
+      "files": [
+        "claim_pack.pdf",
+        "IMG_member_card.jpg"
+      ],
+      "note": "Room above the limit, everything in one PDF",
+      "expected": {
+        "decision": "partial",
+        "payable_amount": 24300,
+        "fraud_flags": []
+      }
+    },
+    {
+      "claim_id": "DEMO-CATARACT",
+      "policy_number": "DEMO0002",
+      "files": [
+        "bill.pdf",
+        "discharge.pdf",
+        "IMG_member_card.jpg"
+      ],
+      "note": "Sub-limit and then co-pay",
+      "expected": {
+        "decision": "partial",
+        "payable_amount": 24000,
+        "fraud_flags": []
+      }
+    },
+    {
+      "claim_id": "DEMO-TAMPERED",
+      "policy_number": "DEMO0003",
+      "files": [
+        "bill.pdf",
+        "discharge.pdf",
+        "IMG_member_card.jpg"
+      ],
+      "note": "Raised total and a second person on the discharge summary",
+      "expected": {
+        "decision": "query",
+        "payable_amount": 23500,
+        "fraud_flags": [
+          "total_mismatch",
+          "name_age_mismatch"
+        ]
+      }
+    },
+    {
+      "claim_id": "DEMO-HINDI",
+      "policy_number": "DEMO0004",
+      "files": [
+        "bill_hindi.pdf",
+        "discharge_hindi.jpg",
+        "IMG_member_card.jpg"
+      ],
+      "note": "Bill and discharge summary in Hindi",
+      "expected": {
+        "decision": "approve",
+        "payable_amount": 26000,
+        "fraud_flags": []
+      }
+    },
+    {
+      "claim_id": "DEMO-WAITING",
+      "policy_number": "DEMO0005",
+      "files": [
+        "bill.pdf",
+        "discharge.pdf",
+        "IMG_member_card.jpg"
+      ],
+      "note": "Specific waiting period",
+      "expected": {
+        "decision": "reject",
+        "payable_amount": 0,
+        "fraud_flags": []
+      }
+    }
+  ],
+  "core": {
+    "DEMO0001": {
+      "plan": "SMART",
+      "memberName": "Rohit Kelkar",
+      "dateOfBirth": "1979-05-02",
+      "sumInsured": 400000,
+      "firstPolicyStartDate": "2022-03-01"
+    },
+    "DEMO0002": {
+      "plan": "SENIOR",
+      "memberName": "Sudha Varma",
+      "dateOfBirth": "1954-11-20",
+      "sumInsured": 500000,
+      "firstPolicyStartDate": "2021-01-15"
+    },
+    "DEMO0003": {
+      "plan": "FAMILY",
+      "memberName": "Farhan Qureshi",
+      "dateOfBirth": "1988-07-09",
+      "sumInsured": 300000,
+      "firstPolicyStartDate": "2023-06-10"
+    },
+    "DEMO0004": {
+      "plan": "SMART",
+      "memberName": "Gita Sharma",
+      "dateOfBirth": "1981-02-14",
+      "sumInsured": 500000,
+      "firstPolicyStartDate": "2021-08-01"
+    },
+    "DEMO0005": {
+      "plan": "FAMILY",
+      "memberName": "Meher Contractor",
+      "dateOfBirth": "1992-09-30",
+      "sumInsured": 300000,
+      "firstPolicyStartDate": "2025-12-01"
+    }
+  }
+}

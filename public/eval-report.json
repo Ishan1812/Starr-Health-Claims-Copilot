@@ -1,0 +1,423 @@
+{
+  "generatedAt": "2026-12-22T12:45:52Z",
+  "rulesVersion": "2026-12-22.v3",
+  "source": "stored OCR text (Tesseract)",
+  "originalFilesRead": false,
+  "claims": 20,
+  "passed": 20,
+  "decisionAccuracy": 1.0,
+  "exactAmountRate": 1.0,
+  "meanAbsoluteAmountError": 0.0,
+  "fieldF1": 1.0,
+  "fieldF1ByField": {
+    "patient_name": 1.0,
+    "admission_date": 1.0,
+    "discharge_date": 1.0,
+    "diagnosis": 1.0,
+    "total_billed": 1.0
+  },
+  "fraudPrecision": 1.0,
+  "fraudRecall": 1.0,
+  "fraudByFlag": {
+    "duplicate_bill": {
+      "caught": 0,
+      "falseAlarms": 0,
+      "missed": 0
+    },
+    "impossible_dates": {
+      "caught": 1,
+      "falseAlarms": 0,
+      "missed": 0
+    },
+    "total_mismatch": {
+      "caught": 1,
+      "falseAlarms": 0,
+      "missed": 0
+    },
+    "name_age_mismatch": {
+      "caught": 0,
+      "falseAlarms": 0,
+      "missed": 0
+    }
+  },
+  "results": [
+    {
+      "claimId": "CLM001",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "expectedAmount": 51300,
+      "actualAmount": 51300,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM002",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 29900,
+      "actualAmount": 29900,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM003",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 83767,
+      "actualAmount": 83767,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM004",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "expectedAmount": 35700,
+      "actualAmount": 35700,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM005",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 33733,
+      "actualAmount": 33733,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM006",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "expectedAmount": 84400,
+      "actualAmount": 84400,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM007",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "expectedAmount": 83900,
+      "actualAmount": 83900,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM008",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "query",
+      "actualDecision": "query",
+      "expectedAmount": 43743,
+      "actualAmount": 43743,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [
+        "total_mismatch"
+      ],
+      "actualFlags": [
+        "total_mismatch"
+      ],
+      "passed": true
+    },
+    {
+      "claimId": "CLM009",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 100080,
+      "actualAmount": 100080,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM010",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 44145,
+      "actualAmount": 44145,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM011",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "expectedAmount": 114500,
+      "actualAmount": 114500,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM012",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 40000,
+      "actualAmount": 40000,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM013",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 24000,
+      "actualAmount": 24000,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM014",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 56080,
+      "actualAmount": 56080,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM015",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 59845,
+      "actualAmount": 59845,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM016",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "query",
+      "actualDecision": "query",
+      "expectedAmount": 40000,
+      "actualAmount": 40000,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [
+        "impossible_dates"
+      ],
+      "actualFlags": [
+        "impossible_dates"
+      ],
+      "passed": true
+    },
+    {
+      "claimId": "CLM017",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "expectedAmount": 131400,
+      "actualAmount": 131400,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM018",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 24000,
+      "actualAmount": 24000,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM019",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 33522,
+      "actualAmount": 33522,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    },
+    {
+      "claimId": "CLM020",
+      "case": "gold",
+      "group": "gold",
+      "expectedDecision": "partial",
+      "actualDecision": "partial",
+      "expectedAmount": 35000,
+      "actualAmount": 35000,
+      "amountError": 0,
+      "fieldsCorrect": 5,
+      "fieldsTotal": 5,
+      "expectedFlags": [],
+      "actualFlags": [],
+      "passed": true
+    }
+  ],
+  "estimatedCostPerClaimInr": 0.69,
+  "pagesPerClaim": 4.6,
+  "ocrCostPerPageInr": 0.15,
+  "stepLatencyMs": {
+    "extraction": 1.5,
+    "policy_lookup": 0.0,
+    "rules_and_fraud": 0.3
+  },
+  "stress": {
+    "claims": 412,
+    "passed": 412,
+    "decisionAccuracy": 1.0,
+    "exactAmountRate": 1.0,
+    "meanAbsoluteAmountError": 0.0,
+    "fieldF1": 1.0,
+    "fieldF1ByField": {
+      "patient_name": 1.0,
+      "admission_date": 1.0,
+      "discharge_date": 1.0,
+      "diagnosis": 1.0,
+      "total_billed": 1.0
+    },
+    "fraudPrecision": 1.0,
+    "fraudRecall": 1.0,
+    "fraudByFlag": {
+      "duplicate_bill": {
+        "caught": 54,
+        "falseAlarms": 0,
+        "missed": 0
+      },
+      "impossible_dates": {
+        "caught": 26,
+        "falseAlarms": 0,
+        "missed": 0
+      },
+      "total_mismatch": {
+        "caught": 44,
+        "falseAlarms": 0,
+        "missed": 0
+      },
+      "name_age_mismatch": {
+        "caught": 36,
+        "falseAlarms": 0,
+        "missed": 0
+      }
+    },
+    "groups": {
+      "layout": [
+        160,
+        160
+      ],
+      "ocr damage": [
+        54,
+        54
+      ],
+      "fraud": [
+        144,
+        144
+      ],
+      "false alarm": [
+        18,
+        18
+      ],
+      "waiting period": [
+        36,
+        36
+      ]
+    },
+    "failures": []
+  }
+}

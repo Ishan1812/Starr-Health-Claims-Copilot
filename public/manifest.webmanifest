@@ -1,0 +1,13 @@
+{
+  "name": "Starr Health Claims Copilot",
+  "short_name": "Starr Claims",
+  "description": "Source-linked, deterministic health claims adjudication for officers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#0064E6",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

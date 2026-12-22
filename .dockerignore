@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.env
+.env.*
+!.env.example
+*.swp
+*.log
+__pycache__
+.pytest_cache
+var/uploads
+coverage
+test-results
+playwright-report
