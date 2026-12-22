@@ -11,7 +11,8 @@ from typing import Any
 Fragment = dict[str, Any]  # {"text": str, "polygon": [x0, y0, x1, y1, x2, y2, x3, y3]}
 
 
-def build_rows(fragments: list[Fragment], width: float, height: float) -> list[dict[str, Any]]:
+def build_rows(fragments: list[Fragment], width: float, height: float, tilt: float | None = None) -> list[dict[str, Any]]:
+    """`tilt` is the page skew in radians when the caller measured it; otherwise it is taken from the polygons."""
     items = [item for item in fragments if item["text"].strip() and len(item["polygon"]) >= 8]
     if not items or width <= 0 or height <= 0:
         return []
@@ -20,7 +21,7 @@ def build_rows(fragments: list[Fragment], width: float, height: float) -> list[d
         for item in items
         if abs(item["polygon"][2] - item["polygon"][0]) > width * 0.05
     ]
-    skew = median(angles) if angles else 0.0
+    skew = tilt if tilt is not None else median(angles) if angles else 0.0
     if abs(skew) > math.radians(20):  # sideways page: leave the OCR order alone
         skew = 0.0
     cosine, sine = math.cos(-skew), math.sin(-skew)

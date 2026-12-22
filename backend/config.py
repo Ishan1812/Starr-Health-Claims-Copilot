@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     azure_di_api_version: str = "2024-11-30"
     azure_di_model: str = "prebuilt-read"
     ocr_timeout_ms: int = 180_000
-    ocr_languages: str = "eng"
+    ocr_languages: str = "eng+hin"
     ocr_cost_per_page_inr: float = 0.15
 
     foundry_base_url: str = ""

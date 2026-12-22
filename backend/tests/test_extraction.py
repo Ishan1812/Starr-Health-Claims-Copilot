@@ -61,6 +61,36 @@ def test_misread_amount_is_repaired_only_when_the_total_proves_it():
     assert tampered.fields["total_billed"] == 21_400
 
 
+@pytest.mark.parametrize(
+    ("printed", "scanned"),
+    [
+        ("Room rent 15,000.00", "Room rent 15, 000.00"),  # a gap inside the figure
+        ("Room rent 15,000.00", "Room rent 15,000.60"),  # stray paise
+        ("Room rent 15,000.00", "15,000.00\nRoom rent"),  # the amount sits above its label
+        ("Pharmacy 6,000.00", "Pharmacy 6, 990. 00"),  # noughts read as nines
+        ("Pharmacy 6,000.00", "Pharmacy ORO 1 1"),  # one amount lost, so the total supplies it
+        ("TOTAL 21,400.00", "21,400.00\nTOTAL"),
+    ],
+)
+def test_faults_seen_on_real_scans_still_give_the_printed_amounts(printed, scanned):
+    result = extract_claim([document(BILL.replace(printed, scanned)), document(DISCHARGE, name="d.pdf")])
+    assert (sum(line.amount for line in result.lines), result.quality_flags) == (21_400, [])
+    assert sorted(line.amount for line in result.lines) == [400, 6_000, 15_000]
+
+
+@pytest.mark.parametrize("total", ["21,900.00", "22,400.00", "26,400.00", "41,400.00"])
+def test_raised_total_is_never_explained_away_as_a_misreading(total):
+    for bill in (BILL, BILL.replace("6,000.00", "6,000,006")):
+        result = extract_claim([document(bill.replace("21,400.00", total)), document(DISCHARGE, name="d.pdf")])
+        assert "total_mismatch" in result.quality_flags
+
+
+@pytest.mark.parametrize("value", ["Pneumonia (J18.9)", "Pneumonia (18.9)", "Pneumonia J18.9"])
+def test_icd_code_is_dropped_from_the_diagnosis(value):
+    result = extract_claim([document(DISCHARGE.replace("Pneumonia (J18.9)", value))])
+    assert result.fields["diagnosis"] == "Pneumonia"
+
+
 def test_rent_is_cross_checked_with_the_billed_room_rent():
     result = extract_claim([document(BILL.replace("Rs 5,000/day", "Rs 500/day").replace("x 3", "x")), document(DISCHARGE, name="d.pdf")])
     assert result.room["rentPerDay"] == 500 or result.room["rentPerDay"] == 5_000

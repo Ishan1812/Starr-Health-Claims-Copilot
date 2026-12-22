@@ -1,6 +1,7 @@
 import csv
 import io
 import ipaddress
+import math
 import os
 import re
 import shutil
@@ -9,6 +10,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from statistics import median
 from urllib.parse import unquote, urljoin, urlparse
 
 import httpx
@@ -157,16 +159,27 @@ def _tesseract_page(image_path: Path, width: int, height: int, number: int, lang
         left, top, wide, high = (int(item[key]) for key in ("left", "top", "width", "height"))
         scores.append(float(item["conf"]))
         key = (item["block_num"], item["par_num"], item["line_num"])
-        line = lines.setdefault(key, {"words": [], "box": [left, top, left + wide, top + high]})
+        line = lines.setdefault(key, {"words": [], "centres": [], "box": [left, top, left + wide, top + high]})
         line["words"].append(word)
+        line["centres"].append((left + wide / 2, top + high / 2))
         box = line["box"]
         line["box"] = [min(box[0], left), min(box[1], top), max(box[2], left + wide), max(box[3], top + high)]
-    fragments = [
-        {"text": " ".join(line["words"]), "polygon": [x0, y0, x1, y0, x1, y1, x0, y1]}
+    # Tesseract reports upright boxes even on a tilted photo, so the tilt comes from how its words climb along a line.
+    slopes = [
+        (line["centres"][-1][1] - line["centres"][0][1]) / run
         for line in lines.values()
-        for x0, y0, x1, y1 in [line["box"]]
+        if (run := line["centres"][-1][0] - line["centres"][0][0]) > width * 0.12
     ]
-    rows = build_rows(fragments, width, height)
+    slope = median(slopes) if len(slopes) >= 3 else 0.0
+    fragments = []
+    for line in lines.values():
+        x0, y0, x1, y1 = line["box"]
+        rise = min(abs(slope) * (x1 - x0), (y1 - y0) * 0.6)
+        left_top, right_top = (y0, y0 + rise) if slope >= 0 else (y0 + rise, y0)
+        left_bottom, right_bottom = (y1 - rise, y1) if slope >= 0 else (y1, y1 - rise)
+        polygon = [x0, left_top, x1, right_top, x1, right_bottom, x0, left_bottom]
+        fragments.append({"text": " ".join(line["words"]), "polygon": polygon})
+    rows = build_rows(fragments, width, height, math.atan(slope))
     return OcrPage(
         number, normalize_ocr_text("\n".join(row["text"] for row in rows)), round(sum(scores) / len(scores)) if scores else 0, rows
     )

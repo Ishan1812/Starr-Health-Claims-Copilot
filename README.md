@@ -24,12 +24,12 @@ The copilot does the reading, the arithmetic and the cross-checking. The judgeme
 
 | Evaluation | Fully correct | Exact amount | Field F1 | Fraud precision / recall |
 |---|---|---|---|---|
-| 20 gold claims | 20/20 | 100% | 1.000 | 100% / 100% |
+| 20 gold claims, read from the original scans | 20/20 | 100% | 1.000 | 100% / 100% |
 | 574 stress cases | 574/574 | 100% | 1.000 | 100% / 100% |
 
 "Fully correct" means the decision, the amount, all five fields and the fraud flags all match.
 
-**Read these with care.** They use stored OCR text, so they measure extraction, rules and fraud checks, but not OCR. The stress cases were written alongside the code. Neither result predicts accuracy on unseen hospitals. [How the evaluation works](docs/EVALUATION.md).
+**Read these with care.** The gold run reads the original photos and PDFs with local Tesseract, but the bill reader was corrected on those same claims (it began at 12/20). The stress cases use stored OCR text and were written alongside the code. Neither result predicts accuracy on unseen hospitals. [How the evaluation works](docs/EVALUATION.md).
 
 ## Quick start
 
@@ -216,7 +216,7 @@ Copy [`.env.example`](.env.example) to `.env`. Everything has a local default, s
 | `CORE_URL`, `CORE_USERNAME`, `CORE_PASSWORD` | SOAP core | Plan is read from the member card, and decisions are recorded locally |
 | `NON_PAYABLE_PARTIAL_THRESHOLD_PERCENT` | Share of non-payable items that makes a claim "partial" | 5 |
 | `OCR_COST_PER_PAGE_INR`, `LLM_INPUT_COST_PER_1K_INR`, `LLM_OUTPUT_COST_PER_1K_INR` | Cost estimates | 0.15 for OCR, 0 for the model |
-| `OCR_LANGUAGES` | Tesseract languages | `eng` |
+| `OCR_LANGUAGES` | Tesseract languages | `eng+hin` |
 
 ## Deploy to Vercel
 

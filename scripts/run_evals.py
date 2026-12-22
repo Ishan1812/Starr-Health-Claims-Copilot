@@ -14,6 +14,7 @@ import os
 import sys
 import time
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from statistics import median
 
@@ -27,7 +28,7 @@ from backend.services.core_client import get_core_client
 from backend.services.ocr import analyze_document
 from backend.services.policies import RULES_VERSION
 from backend.services.processor import evaluate
-from backend.services.types import ClaimFile
+from backend.services.types import ClaimFile, OcrDocument
 from scripts.eval_cases import Case, load_gold, stress_cases, to_documents
 
 FIELDS = ("patient_name", "admission_date", "discharge_date", "diagnosis", "total_billed")
@@ -136,13 +137,17 @@ def read_pack(gold: list[Case], pack: Path, steps: dict[str, list[float]]) -> tu
     truth = {row["claim_id"]: row for row in json.loads((pack / "gold_set_20.json").read_text(encoding="utf-8"))}
     core = get_core_client() if get_settings().core_configured else None
     pages, provider = 0, ""
-    for case in gold:
+
+    def read(case: Case) -> tuple[list[OcrDocument], float]:
         started = time.perf_counter()
-        documents = []
-        for name in index[case.claim_id]["files"]:
-            data = (pack / "claims" / case.claim_id / name).read_bytes()
-            documents.append(analyze_document(ClaimFile(name, "application/octet-stream", data=data)))
-        steps["ocr_and_classification"].append((time.perf_counter() - started) * 1000)
+        folder = pack / "claims" / case.claim_id
+        files = [ClaimFile(name, "application/octet-stream", data=(folder / name).read_bytes()) for name in index[case.claim_id]["files"]]
+        return [analyze_document(file) for file in files], (time.perf_counter() - started) * 1000
+
+    with ThreadPoolExecutor(3) as pool:
+        readings = list(pool.map(read, gold))
+    for case, (documents, elapsed) in zip(gold, readings, strict=True):
+        steps["ocr_and_classification"].append(elapsed)
         pages += sum(len(document.pages) for document in documents)
         provider = documents[0].provider
         case.documents = [

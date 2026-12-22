@@ -177,3 +177,13 @@ def test_a_changed_birth_date_on_the_id_card_is_reported():
 
     assert flags("1991-03-09") == ["name_age_mismatch"]
     assert flags("1974-03-09") == flags("1914-03-09") == []  # one different digit is a misreading
+
+
+def test_misread_last_digit_of_an_age_is_not_an_identity_conflict():
+    def flags(*ages):
+        stated = [{"value": age, "kind": kind} for age, kind in zip(ages, ("bill", "discharge"), strict=True)]
+        return adjudicate(claim(ages=stated), {**POLICY, "age": 45}, now="2026-12-22")["fraud_flags"]
+
+    assert flags(45, 48) == []
+    assert flags(48, 48) == ["name_age_mismatch"]
+    assert flags(45, 61) == ["name_age_mismatch"]

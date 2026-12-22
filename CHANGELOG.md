@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-22, original scans
+
+Tested on the original files of the claims pack for the first time, with local Tesseract. Gold claims fully correct went from 12 to 20 of 20. These fixes were made while looking at those claims, so this is not a prediction for unseen ones. Stored-text gold (20/20) and stress (574/574) results are unchanged.
+
+### Fixed
+- Clauses 4.2 and 5.1 were quoted in shortened form. Every cited clause now matches the policy PDFs word for word, checked with `scripts/verify_citations.py`.
+- The tilt of a photographed page is measured from its words, so amounts stay on the row of their charge.
+- Gaps inside a figure, stray paise, and amounts printed slightly above their label are read correctly.
+- A misread amount is corrected once at most, and only by a small change in its digits. A raised total cannot be explained away by correcting a charge.
+- One misread last digit of an age is ignored when another page agrees with the core.
+- An ICD code whose letter was lost is removed from the diagnosis.
+
+### Changed
+- OCR reads English and Hindi by default. English alone missed a charge on one gold bill.
+- `run_evals.py --pack` reads three claims at a time.
+
 ## 2026-12-22, documentation
 
 ### Changed

@@ -64,7 +64,7 @@
     },
     "4.2": {
       "title": "Proportionate deduction",
-      "text": "When room rent exceeds the limit, nursing, doctor visit, surgeon, anaesthetist and OT charges are paid in the same proportion. Pharmacy, implants, consumables and diagnostics are not reduced."
+      "text": "If the insured stays in a room with rent above the limit in 4.1, room rent is paid up to the limit, and nursing charges, doctor visit charges, surgeon fees, anaesthetist fees and OT charges are paid in the same proportion as the room rent limit bears to the room rent actually charged. Pharmacy, implants, consumables and diagnostics are not reduced."
     },
     "4.3": {
       "title": "Cataract sub-limit",
@@ -72,7 +72,7 @@
     },
     "5.1": {
       "title": "Non-payable items",
-      "text": "Admission kit, toiletries, attendant charges, documentation charges, gloves, diet charges for attendant, telephone charges and cosmetic charges are not payable."
+      "text": "The following are not payable: admission kit, toiletries, attendant charges, documentation charges, gloves, diet charges for attendant, telephone charges, cosmetic charges."
     },
     "5.2": {
       "title": "General exclusions",

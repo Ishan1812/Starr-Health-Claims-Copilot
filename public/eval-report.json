@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-22T13:47:30Z",
+  "generatedAt": "2026-12-22T14:04:03Z",
   "rulesVersion": "2026-12-22.v3",
-  "source": "stored OCR text (Tesseract)",
-  "originalFilesRead": false,
+  "source": "local-tesseract",
+  "originalFilesRead": true,
   "claims": 20,
   "passed": 20,
   "decisionAccuracy": 1.0,
@@ -354,7 +354,8 @@
   "pagesPerClaim": 4.6,
   "ocrCostPerPageInr": 0.15,
   "stepLatencyMs": {
-    "extraction": 1.2,
+    "ocr_and_classification": 5136.9,
+    "extraction": 1.3,
     "policy_lookup": 0.0,
     "rules_and_fraud": 0.2
   },

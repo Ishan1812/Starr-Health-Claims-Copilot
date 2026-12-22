@@ -57,10 +57,12 @@ def identity_signals(extraction: ExtractionOutput, policy: dict[str, Any], expec
     if expected_age > 0:
         # "6" for a 46-year-old is a digit OCR dropped, not another person.
         dropped = {int(digit) for digit in str(expected_age)} if expected_age >= 10 else set()
+        # 35 for 31 on one page, when another page agrees with the core, is a misread last digit.
+        agreed = any(abs(age - expected_age) <= 1 for age, _ in stated)
         findings += [
             f"{kind} states age {age}, member is {expected_age}"
             for age, kind in stated
-            if abs(age - expected_age) > 1 and age not in dropped
+            if abs(age - expected_age) > 1 and age not in dropped and not (agreed and age // 10 == expected_age // 10)
         ]
     elif stated and max(stated)[0] - min(stated)[0] > 1:
         findings.append(f"documents state different ages ({min(stated)[0]} and {max(stated)[0]})")

@@ -10,6 +10,8 @@ The evaluation calls the same `evaluate` function as the live worker, so it test
 
 ## Results for rules 2026-12-22.v3
 
+The gold column was read from the original scans with local Tesseract (`--pack`). Runs from the stored text give the same score. The stress cases always use stored text.
+
 | | 20 gold claims | 574 stress cases |
 |---|---|---|
 | Fully correct | 20 | 574 |
@@ -41,7 +43,8 @@ The set grew from 412 to 574 cases after an audit found missed waiting-period wo
 
 ## What these figures do not show
 
-- **OCR quality.** The default run uses stored Tesseract text. Use `--pack` to include OCR.
+- **OCR quality on new scans.** The first run on the original scans got 12 of 20 claims fully correct. The bill reader was then corrected on those same claims until all 20 passed.
+- **The other 40 claims in the pack.** They have no published answers. Local OCR still misreads two of the hardest photos, CLM022 (a date) and CLM057 (an amount), and sends both to an officer as queries. Azure reads both correctly.
 - **Accuracy on unseen hospitals.** The stress cases come from the gold claims and were written with the code. A perfect score means known problems are covered, not that new ones are.
 - **LLM quality.** The default run does not call the model.
 

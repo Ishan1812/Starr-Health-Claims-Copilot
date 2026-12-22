@@ -274,8 +274,19 @@ SKIP_ROW = re.compile(
     r"|bill date|invoice|patient|name\b|policy no|admitted|admission(?!\s+kit)|discharged?\b|date|room\s*:|age\b|sex\b|ip no|gstin|page\b|phone)",
     re.IGNORECASE,
 )
+CHARGE = re.compile(
+    r"^\W*(?:[A-Za-z]+\s+){0,3}?(?:charges(?: for attendant)?|fees|rent|kit|toiletries|gloves|pharmacy|diagnostics|consumables|implants)\b",
+    re.IGNORECASE,
+)
 SERIAL = re.compile(r"^\W*\d{1,2}[.)]?\s+(?=[A-Za-z])")  # serial number column
 AMOUNT = r"(?:Rs\.?\s*|INR\s*)?(\d[\d,]*(?:\.\d{1,3})?)"
+
+
+def tidy_money(text: str) -> str:
+    """Close the gaps OCR leaves inside an amount: "97, 400.00", "107 , 400.90", "18, 990, 00", "400. 00"."""
+    text = re.sub(r"(?<=\d)\s?,\s?(?=\d{2,3}(?:\D|$))", ",", text)
+    text = re.sub(r"(?<=\d)\.\s(?=\d{2}(?:\D|$))", ".", text)
+    return re.sub(r"(?<=\d{3}),\s?(?=\d{2}\W*$)", ".", text)
 
 
 def extract_bill_lines(page: PageText) -> tuple[list[ExtractedLine], list[tuple[str, Row]]]:
@@ -283,6 +294,7 @@ def extract_bill_lines(page: PageText) -> tuple[list[ExtractedLine], list[tuple[
     output: list[ExtractedLine] = []
     unread: list[tuple[str, Row]] = []
     pending: tuple[str, Row] | None = None
+    orphan: tuple[int, Row] | None = None  # an amount printed a little higher than its own label
 
     def drop_pending() -> None:
         nonlocal pending
@@ -291,7 +303,8 @@ def extract_bill_lines(page: PageText) -> tuple[list[ExtractedLine], list[tuple[
         pending = None
 
     for row in page.rows:
-        line = SERIAL.sub("", row.text.strip(" |"))
+        line = tidy_money(SERIAL.sub("", row.text.strip(" |")))
+        above, orphan = orphan, None
         if SKIP_ROW.search(line):
             drop_pending()
             continue
@@ -302,11 +315,20 @@ def extract_bill_lines(page: PageText) -> tuple[list[ExtractedLine], list[tuple[
                 source = source_for(page, row)
                 output.append(ExtractedLine(pending[0], categorize_line(pending[0]), amount, source))
                 pending = None
+            elif amount > 0:
+                orphan = (amount, row)
+            continue
+        if above and not re.search(r"\d", line) and categorize_line(line) != "other":
+            drop_pending()
+            description = re.sub(r"\s+", " ", line).strip(" .:;-©")
+            output.append(ExtractedLine(description, categorize_line(description), above[0], source_for(page, above[1])))
             continue
         match = re.match(rf"^\W*(.+?)[\s|:;©]+{AMOUNT}\W*$", line, re.IGNORECASE)
         if match:
             description = re.sub(r"\s+", " ", re.sub(r"[|]+", " ", match.group(1))).strip(" .:;-©")
             amount = parse_amount(match.group(2))
+            if amount < 10 and CHARGE.match(line):
+                amount = 0  # "Cosmetic charges ORO 1 1": noise, not one rupee
             known = categorize_line(description) != "other"
             looks_like_money = bool(re.search(r"[.,]\d{2,3}\b", match.group(2))) or amount >= 100
             if (
@@ -319,6 +341,9 @@ def extract_bill_lines(page: PageText) -> tuple[list[ExtractedLine], list[tuple[
                 output.append(ExtractedLine(description, categorize_line(description), amount, source_for(page, row)))
                 continue
         drop_pending()
+        if (label := CHARGE.match(line)) and re.search(r"\d", line):
+            unread.append((label.group(0).strip(" .:;-©"), row))  # the charge is clear but its amount is not
+            continue
         if re.fullmatch(r"\W*[A-Za-z][A-Za-z /()&'.-]{1,60}\W*", line) and not re.search(
             r"clinic|hospital|centre|center|nursing home", line, re.I
         ):
@@ -330,12 +355,16 @@ def extract_bill_lines(page: PageText) -> tuple[list[ExtractedLine], list[tuple[
 def extract_total(page: PageText) -> dict[str, Any] | None:
     best = None
     for index, row in enumerate(page.rows):
-        match = re.search(rf"^\W*(GRAND\s+TOTAL|NET\s+(?:PAYABLE|AMOUNT)|TOTAL)\b[^\d]*{AMOUNT}", SERIAL.sub("", row.text), re.IGNORECASE)
+        match = re.search(
+            rf"^\W*(GRAND\s+TOTAL|NET\s+(?:PAYABLE|AMOUNT)|TOTAL)\b[^\d]*{AMOUNT}", tidy_money(SERIAL.sub("", row.text)), re.IGNORECASE
+        )
         found = {"value": parse_amount(match.group(2)), "source": source_for(page, row)} if match else None
         if not found and re.fullmatch(r"\W*(?:GRAND\s+)?TOTAL\W*", row.text, re.IGNORECASE) and index + 1 < len(page.rows):
-            following = re.fullmatch(rf"\W*{AMOUNT}\W*", page.rows[index + 1].text)
-            if following:
-                found = {"value": parse_amount(following.group(1)), "source": source_for(page, page.rows[index + 1])}
+            for near in (index + 1, index - 1):  # the figure can sit a little lower or higher than its label
+                figure = re.fullmatch(rf"\W*{AMOUNT}\W*", tidy_money(page.rows[near].text)) if near >= 0 else None
+                if figure:
+                    found = {"value": parse_amount(figure.group(1)), "source": source_for(page, page.rows[near])}
+                    break
         if found and found["value"]:
             best = found
     return best
@@ -370,6 +399,23 @@ def normalize_bill_number(value: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", value.upper()).translate(str.maketrans("OIL", "011"))
 
 
+def raw_amount(excerpt: str) -> str:
+    match = re.search(rf"{AMOUNT}\W*$", tidy_money(excerpt))
+    return match.group(1) if match else ""
+
+
+def drop_stray_paise(lines: list[ExtractedLine], total: dict[str, Any] | None) -> None:
+    """On a bill of whole rupees, "18,000.60" is a misread ".00", so it must not round up to 18,001."""
+    raws = [raw_amount(line.source["excerpt"]) for line in lines]
+    if len(lines) < 3 or sum(raw.endswith(".00") for raw in raws) < 0.6 * len(lines):
+        return
+    for line, raw in zip(lines, raws, strict=True):
+        if re.search(r"\.\d\d$", raw) and parse_amount(raw) == line.amount:
+            line.amount = parse_amount(raw[:-3])
+    if total and re.search(r"\.\d\d$", raw := raw_amount(total["source"]["excerpt"])) and parse_amount(raw) == total["value"]:
+        total["value"] = parse_amount(raw[:-3])
+
+
 class Bill:
     """One invoice, possibly spread over several pages."""
 
@@ -383,6 +429,7 @@ class Bill:
             self.lines.extend(lines)
             self.unread.extend((description, page, row) for description, row in unread)
         self.total = next((total for page in reversed(pages) if (total := extract_total(page))), None)
+        drop_stray_paise(self.lines, self.total)
         rooms = [extract_room(page) for page in pages]
         self.room = next((room for room in rooms if room["rentPerDay"] or room["days"]), rooms[0])
 
@@ -453,6 +500,25 @@ def alternatives(raw: str) -> set[int]:
     return {value for value in options if value > 0}
 
 
+def is_noisy(line: ExtractedLine) -> bool:
+    """Something unreadable stands between the label and the amount, so the front of the amount may be lost too."""
+    label = CHARGE.match(line.description)
+    return bool(label) and label.end() < len(line.description.rstrip(" .:;-"))
+
+
+def is_smudged(line: ExtractedLine) -> bool:
+    """Gaps inside the figure or stray paise: the digits next to them are doubtful as well."""
+    return not re.search(r"(?<![\d,.] )(?<![\d,.])\d{1,3}(?:,\d{2,3})*\.00\W*$", line.source["excerpt"])
+
+
+def misread(line: ExtractedLine, meant: int) -> bool:
+    """18,990 for 18,000, or 200 for 1,200: the same figure with a few glyphs lost. 40,000 more is not a misreading."""
+    a, b = str(line.amount), str(meant)
+    if len(a) == len(b):
+        return (is_noisy(line) or is_smudged(line)) and a[0] == b[0] and sum(x != y for x, y in zip(a, b, strict=True)) <= 2
+    return is_noisy(line) and len(b) == len(a) + 1 and b.endswith(a)
+
+
 def repair_amounts(bill: Bill, warnings: list[str]) -> None:
     """Fix one misread amount only when exactly one reading makes the lines equal the printed total.
 
@@ -465,6 +531,7 @@ def repair_amounts(bill: Bill, warnings: list[str]) -> None:
     gap = printed - sum(line.amount for line in bill.lines)
     if abs(gap) <= 1:
         return
+    settled = set()  # already corrected once; a second correction would only be fitting the total
     for line in bill.lines:
         raw = re.search(rf"{AMOUNT}\W*$", line.source["excerpt"])
         # No single charge can exceed the whole bill: "6,000,006" is "6,000.00" with the point read as a comma.
@@ -476,6 +543,7 @@ def repair_amounts(bill: Bill, warnings: list[str]) -> None:
                     f"OCR amount for {line.description} read as {raw.group(1)}, more than the whole bill; ₹{repaired:,} was used."
                 )
                 line.amount = repaired
+                settled.add(id(line))
     gap = printed - sum(line.amount for line in bill.lines)
     if abs(gap) <= 1:
         return
@@ -483,14 +551,24 @@ def repair_amounts(bill: Bill, warnings: list[str]) -> None:
     for line in bill.lines:
         match = re.search(rf"{AMOUNT}\W*$", line.source["excerpt"])
         raw = match.group(1) if match else str(line.amount)
-        fixes += [(line, value, raw) for value in alternatives(raw) if value != line.amount and abs(gap - (value - line.amount)) <= 1]
+        meant = line.amount + gap
+        if meant > 0 and id(line) not in settled and misread(line, meant):
+            fixes.append((line, meant, raw))
+        elif not re.fullmatch(r"\d{1,3}(?:,\d{2,3})*\.00", raw) or line.amount > printed:
+            fixes += [(line, value, raw) for value in alternatives(raw) if value != line.amount and abs(gap - (value - line.amount)) <= 1]
+    rent = bill.room["rentPerDay"] * bill.room["days"]
+    if not fixes:
+        # The bill states the rent per day and the days, which is separate evidence for the room-rent line.
+        fixes += [
+            (line, rent, str(line.amount)) for line in bill.lines if line.category == "room_rent" and rent and line.amount + gap == rent
+        ]
     if len(fixes) == 1:
         line, value, raw = fixes[0]
         warnings.append(f"OCR amount for {line.description} read as {raw}; ₹{value:,} is the only reading that matches the printed total.")
         line.amount = value
         return
     known = [item for item in bill.unread if categorize_line(item[0]) != "other"]
-    if len(known) == 1 and 0 < gap:
+    if len(known) == 1 and 0 < gap and (categorize_line(known[0][0]) != "non_payable" or gap <= 2_000):
         description, page, row = known[0]
         bill.lines.append(ExtractedLine(description, categorize_line(description), gap, source_for(page, row)))
         warnings.append(f"Amount for {description} was unreadable; ₹{gap:,} was derived from the printed total. Confirm on the bill.")
@@ -563,6 +641,7 @@ def days_between(start: str, end: str) -> int:
 
 
 def clean_diagnosis(value: str) -> str:
+    value = re.sub(r"\s*[(\[{]\s*\w{0,2}[\d.]{2,6}\w?\s*[)\]}]\s*$", "", value)  # an ICD code, its letter sometimes lost
     value = re.sub(r"\s*[\(\[{]?\s*[A-Za-z$]\s?\d[\dOo][\d.OoXx]*\s*[\)\]}]?\s*$", "", value).strip(" .,:;-|")
     return re.sub(r"\s+", " ", value)
 
