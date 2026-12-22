@@ -42,7 +42,7 @@ Each entry says what we chose, why, and what it costs.
 
 **Why:** there is no broker to install on-prem or on Vercel. If a worker dies, the next poll, dashboard refresh or sweep takes the claim over.
 
-**Cost:** it suits a pilot, not full volume. The route to a managed queue is in [architecture](ARCHITECTURE.md#scale).
+**Cost:** it suits a pilot, not full volume. The route to a managed queue is in [architecture](../ARCHITECTURE.md#scale).
 
 ## 6. A core write has a fixed identity
 

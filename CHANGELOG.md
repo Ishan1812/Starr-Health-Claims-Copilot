@@ -21,6 +21,7 @@ Tested on the original files of the claims pack for the first time, with local T
 ### Changed
 - README rewritten with screenshots, an architecture diagram and a table of requirements.
 - Design decisions, evaluation method, contributing guide and MIT licence added.
+- `ARCHITECTURE.md` moved to the top level, with the data model, claim states, failure handling, API and deployment added.
 - Corrected the architecture page: a field located by the language model can influence a result, although the model never sets an amount or decision.
 
 ## 2026-12-22, audit fixes

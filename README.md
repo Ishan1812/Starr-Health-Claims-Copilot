@@ -152,12 +152,12 @@ Take the sample claim `DEMO-ROOM-RENT`: ₹39,700 billed, with a room at ₹8,00
 
 | | Requirement | Status | Where |
 |---|---|---|---|
-| **M1** | Discovery, architecture, rollout | Done | [Pilot plan, measures and risks](docs/ROLLOUT.md), [architecture and residency](docs/ARCHITECTURE.md) |
+| **M1** | Discovery, architecture, rollout | Done | [Pilot plan, measures and risks](docs/ROLLOUT.md), [architecture and residency](ARCHITECTURE.md) |
 | **M2** | Ingestion pipeline | Done | Upload of up to 40 files, page-by-page classification, extraction, async queue with leases, retries and progress |
 | **M3** | Adjudication | Done | Rules engine, a reason on every line, policy wording cited, LLM interpretation with checked quotes |
 | **M4** | Fraud and quality signals | Done | Duplicate bills (by file, bill number or content), impossible dates, total mismatch, name or age mismatch |
 | **M5** | Officer workbench | Done | Queue, source highlights, override with a reason, turnaround metrics |
-| **M6** | Core integration | Built, tested on the mock core | Session renewal, bounded retries, fixed `RequestId`, status check against the core |
+| **M6** | Core integration | Done, checked against the hosted sandbox | Session renewal, bounded retries, fixed `RequestId`, status check against the core |
 | **M7** | Change request | Prepared; it unlocks on 23 December | [One new rules file](docs/CHANGE_REQUESTS.md), rehearsed by a test |
 | **G1** | Reproducible evals | Done | `npm run eval`: F1, amount error, decision accuracy, OCR cost per claim and latency per step. Live claims also record LLM cost |
 | **G2** | Audit trail | Done | Automated and officer events, linked by hash |
@@ -176,7 +176,7 @@ Take the sample claim `DEMO-ROOM-RENT`: ₹39,700 billed, with a room at ₹8,00
 | OCR | Azure Document Intelligence in an India region, or Tesseract on the same machine |
 | Language model | A deployment that processes in India. "Global" and "Data Zone" types may process elsewhere |
 
-The on-prem install with local OCR and no model sends no claim data outside. Checks to make before using real data are in [architecture](docs/ARCHITECTURE.md#india-data-residency).
+The on-prem install with local OCR and no model sends no claim data outside. Checks to make before using real data are in [architecture](ARCHITECTURE.md#india-data-residency).
 
 ## Automated test hook
 
@@ -233,7 +233,7 @@ A variable changed later takes effect after a redeploy. On Azure's free tier onl
 ## Known limits
 
 - **Data residency.** Both Azure resources are in Korea Central. See [above](#data-residency).
-- **SOAP core.** The adapter is tested against the bundled mock core, which imitates slow answers, busy faults and expiring sessions. It has not yet been checked against the hosted sandbox.
+- **SOAP core.** All 60 policies in the claims pack were read from the hosted sandbox, and sending one decision twice created no duplicate. Expired sessions and lost answers are tested on the bundled mock core.
 - **Handwritten Hindi** is not supported. [Azure's OCR reads handwriting in a limited set of languages, and Hindi is not one of them](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/language-support).
 - **No sign-in.** The workbench is open so that judges can use it, and the officer types a name. Production needs the insurer's single sign-on.
 - **Cost per claim** uses assumed prices. Set your own from your Azure bill.
@@ -243,7 +243,7 @@ A variable changed later takes effect after a redeploy. On Azure's free tier onl
 
 | | |
 |---|---|
-| [Architecture](docs/ARCHITECTURE.md) | Pipeline, SOAP adapter, residency, scale, security |
+| [Architecture](ARCHITECTURE.md) | Components, claim lifecycle, data model, failure handling, residency, security |
 | [Design decisions](docs/DECISIONS.md) | What was chosen, what was given up, and why |
 | [Evaluation](docs/EVALUATION.md) | Method, results, what they do and do not show |
 | [Rollout plan](docs/ROLLOUT.md) | Five-day pilot with five officers, success measures, risks |
