@@ -14,7 +14,7 @@
 
 *Real screens from the app, running on the fictitious claims in [`samples/`](samples).*
 
-**Contents:** [Problem](#the-problem) · [Results](#results) · [Quick start](#quick-start) · [Architecture](#architecture) · [What the LLM may not decide](#what-the-llm-may-not-decide) · [Trusting a number](#how-an-officer-can-trust-a-number) · [Requirements](#requirements-and-where-they-are-met) · [Data residency](#data-residency) · [Configuration](#configuration) · [Deploy](#deploy-to-vercel) · [Known limits](#known-limits)
+**Contents:** [Problem](#the-problem) · [Results](#results) · [Quick start](#quick-start) · [Test logins](#test-logins) · [Architecture](#architecture) · [What the LLM may not decide](#what-the-llm-may-not-decide) · [Trusting a number](#how-an-officer-can-trust-a-number) · [Requirements](#requirements-and-where-they-are-met) · [Data residency](#data-residency) · [Configuration](#configuration) · [Deploy](#deploy-to-vercel) · [AI usage log](#ai-usage-log) · [Known limits](#known-limits)
 
 ## The problem
 
@@ -62,6 +62,12 @@ pytest -q                    # 86 tests, including scanned files in and a core d
 npm run eval                 # gold and stress evaluation
 npm run lint && npm run check && npm run build
 ```
+
+## Test logins
+
+**None are needed.** The [live app](https://starr-health-claims-copilot.vercel.app) and a local install both open straight on the workbench. The **Officer** box at the top right starts as "Pilot officer 1". Type any name there, and it is recorded in the audit trail with each decision.
+
+The test hook needs no login either. The username and password for the SOAP core are server settings and are never shown in the browser. This suits judging only: see [known limits](#known-limits).
 
 ## What the officer sees
 
@@ -158,7 +164,7 @@ Take the sample claim `DEMO-ROOM-RENT`: ₹39,700 billed, with a room at ₹8,00
 | **M4** | Fraud and quality signals | Done | Duplicate bills (by file, bill number or content), impossible dates, total mismatch, name or age mismatch |
 | **M5** | Officer workbench | Done | Queue, source highlights, override with a reason, turnaround metrics |
 | **M6** | Core integration | Done, checked against the hosted sandbox | Session renewal, bounded retries, fixed `RequestId`, status check against the core |
-| **M7** | Change request | Prepared; it unlocks on 23 December | [One new rules file](docs/CHANGE_REQUESTS.md), rehearsed by a test |
+| **M7** | Change request | Not shipped yet | The [route for it](docs/CHANGE_REQUESTS.md), one new rules file, is ready and rehearsed by a test |
 | **G1** | Reproducible evals | Done | `npm run eval`: F1, amount error, decision accuracy, OCR cost per claim and latency per step. Live claims also record LLM cost |
 | **G2** | Audit trail | Done | Automated and officer events, linked by hash |
 | **Bonus** | On-prem install | Done | [Docker Compose](docker-compose.yml) with local OCR. The five sample claims and a core decision ran through it |
@@ -167,7 +173,7 @@ Take the sample claim `DEMO-ROOM-RENT`: ₹39,700 billed, with a room at ₹8,00
 
 ## Data residency
 
-> **Current status: not fully met.** The two Azure resources used for the hackathon (OCR and the language model) are in **Korea Central**. Only fictitious or hackathon data should go through them. Moving to India needs new endpoints and keys, not a code change.
+> **Current status: not fully met.** The Azure OCR resource used for the hackathon is in **Korea Central**. The language model moved to a second Azure account on 24 December, and its region has not been confirmed. Only fictitious or hackathon data should go through them. Moving to India needs new endpoints and keys, not a code change.
 
 | Data | Design for real claims |
 |---|---|
@@ -230,9 +236,27 @@ Copy [`.env.example`](.env.example) to `.env`. Everything has a local default, s
 
 A variable changed later takes effect after a redeploy. On Azure's free tier only the first two pages of a request are read, so longer PDFs are sent in parts automatically.
 
+## AI usage log
+
+**In the product.** A language model explains clauses, looks for a missing field and answers officer questions. It never sets an amount or a decision. See [what the LLM may not decide](#what-the-llm-may-not-decide).
+
+**In building it.** Claude Code was used throughout this repository. Commits it helped with carry a `Co-Authored-By: Claude` line. The prototype written before the first commit is not covered here.
+
+| Date | AI was used for | Problem found in the work | How it was found |
+|---|---|---|---|
+| 22 Dec | Extraction, rules and queue | Several documents in one PDF were read as one, and two-page bills lost charges | Stress cases: 272 of 412 correct, then 412 |
+| 22 Dec | Audit of the rules against the brief | Treatments worded another way, such as "renal stone", skipped their waiting period | A larger stress set: 482 of 574 correct, then 574 |
+| 22 Dec | Reading the original scans | Amounts landed on the wrong row of tilted photos | Gold claims from the scans: 12 of 20 correct, then 20 |
+| 22 Dec | Policy citations | Clauses 4.2 and 5.1 were quoted in shortened form | `scripts/verify_citations.py`, which compares each clause with the policy PDFs |
+| 22 Dec | Deployment | The Vercel build passed but the API could not start | Checking the deployment, then `/api/health` |
+| 22 Dec | README, architecture and decision documents | The architecture page said the model could not influence a result. It can, by finding a missing field | Reading the page against the code |
+| 24 Dec | Pre-submission check of the repository and live link | This log, the login note and the trade-offs summary were missing | The submission checklist |
+
+Each fix is in the [changelog](CHANGELOG.md). Tests, type checks and lint run on every push.
+
 ## Known limits
 
-- **Data residency.** Both Azure resources are in Korea Central. See [above](#data-residency).
+- **Data residency.** Azure OCR runs in Korea Central, and the language model's region is not confirmed. See [above](#data-residency).
 - **SOAP core.** All 60 policies in the claims pack were read from the hosted sandbox, and sending one decision twice created no duplicate. Expired sessions and lost answers are tested on the bundled mock core.
 - **Handwritten Hindi** is not supported. [Azure's OCR reads handwriting in a limited set of languages, and Hindi is not one of them](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/language-support).
 - **No sign-in.** The workbench is open so that judges can use it, and the officer types a name. Production needs the insurer's single sign-on.
@@ -243,7 +267,7 @@ A variable changed later takes effect after a redeploy. On Azure's free tier onl
 
 | | |
 |---|---|
-| [Architecture](ARCHITECTURE.md) | Components, claim lifecycle, data model, failure handling, residency, security |
+| [Architecture](ARCHITECTURE.md) | Components, claim lifecycle, data model, failure handling, trade-offs, residency, security |
 | [Design decisions](docs/DECISIONS.md) | What was chosen, what was given up, and why |
 | [Evaluation](docs/EVALUATION.md) | Method, results, what they do and do not show |
 | [Rollout plan](docs/ROLLOUT.md) | Five-day pilot with five officers, success measures, risks |

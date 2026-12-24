@@ -203,9 +203,24 @@ Both run the same code. Only environment variables differ.
 | OCR | Azure Document Intelligence in an India region, or Tesseract on the same machine |
 | Language model | A deployment that processes in India. "Global" and "Data Zone" deployment types may process elsewhere, so they are not suitable |
 
-**The hackathon Azure resources do not meet this yet.** Both report Korea Central as their region, so only fictitious or hackathon data should go through them. Moving to an India region needs new endpoint and key values, not a code change.
+**The hackathon Azure resources do not meet this yet.** OCR runs in Korea Central. The language model moved to a second Azure account on 24 December, and its region has not been confirmed. Only fictitious or hackathon data should go through them. Moving to an India region needs new endpoint and key values, not a code change.
 
 Check before real data is used: backups, log storage, support access and each subprocessor. The fallback is the on-prem install with local OCR and no model, which sends no claim data outside.
+
+## Trade-offs
+
+| We chose | Over | What we gain | What it costs |
+|---|---|---|---|
+| Code for every amount and decision | Letting the model decide | The same answer every time, and a sum an officer can repeat | A new kind of rule needs a rules file or code |
+| One complete rules file per version | Editing rules in place | Older claims keep the rules they were admitted under | Unchanged rules are repeated in each file |
+| A query when evidence is unclear | A best guess | Fewer wrong payments | More work for officers when scans are poor |
+| Repairing an amount only with proof | Repairing freely | Tampered totals stay visible | Some honest misreadings become queries |
+| The database as the queue | A message broker | Nothing extra to install on-prem or on Vercel | It suits a pilot, not full volume |
+| A fixed `RequestId` for each core write | A new one for each attempt | A retry should not create a second decision | It relies on the core recognising a repeated ID |
+| Matching bills by file, number and content | File hash alone | Rescanned or renumbered copies are caught | Two real, identical stays would be queried |
+| Replaceable OCR and an optional model | One cloud provider | It can run fully on the insurer's servers | Local OCR is weaker on photos and handwriting |
+
+The reasons are in [design decisions](docs/DECISIONS.md).
 
 ## Scale
 

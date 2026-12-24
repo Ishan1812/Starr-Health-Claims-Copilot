@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-24, submission check
+
+### Added
+- README: a note on test logins and an AI usage log.
+- `ARCHITECTURE.md`: a summary of the trade-offs.
+
+### Changed
+- The change request (M7) is marked as not shipped yet.
+- The residency notes say that the language model moved to a second Azure account, and that its region is not confirmed.
+
 ## 2026-12-22, original scans
 
 Tested on the original files of the claims pack for the first time, with local Tesseract. Gold claims fully correct went from 12 to 20 of 20. These fixes were made while looking at those claims, so this is not a prediction for unseen ones. Stored-text gold (20/20) and stress (574/574) results are unchanged.
